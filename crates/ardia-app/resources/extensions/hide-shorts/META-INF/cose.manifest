@@ -1,0 +1,112 @@
+Manifest-Version: 1.0
+
+Name: manifest.json
+Digest-Algorithms: SHA1 SHA256
+SHA1-Digest: 33Cjz7aCAzzAXsrZpXTS+Byjy2Q=
+SHA256-Digest: zbYIvaSZJ+SoYjyf0leO4zvM2LRHk7FqFncEirtMmV0=
+
+Name: Readme.md
+Digest-Algorithms: SHA1 SHA256
+SHA1-Digest: Vkjj7zZM4aFR54aXDcLoT+7/Ga4=
+SHA256-Digest: Aqu5jbwel4FMh78W2ta13RPWMKbhHVUMLX56ao1lMuc=
+
+Name: LICENCE.md
+Digest-Algorithms: SHA1 SHA256
+SHA1-Digest: MaPUYLs8fZiEUYfHFqMNuBxEthU=
+SHA256-Digest: OXLcl0T2SZ8Pmy2/dmlvKuetivmyPd5m1q+Gyd+zaYY=
+
+Name: _locales/de/messages.json
+Digest-Algorithms: SHA1 SHA256
+SHA1-Digest: JYh9KPkdrmVO+N186QH2sxohmTE=
+SHA256-Digest: iB5BOlaM1B1HjUbrFrC9tLEqrFNyo1rKFanIxoq7peY=
+
+Name: _locales/fr/messages.json
+Digest-Algorithms: SHA1 SHA256
+SHA1-Digest: 58AVdzJymWVvT7sg3RBQ4adGUdM=
+SHA256-Digest: 4YkZ8gYTVBO7nOL7eZOINK3NtP//uprAnZB8qDzPTt4=
+
+Name: _locales/uk/messages.json
+Digest-Algorithms: SHA1 SHA256
+SHA1-Digest: vK0eMIL/IKrtl3XpZMWsEdGZA9w=
+SHA256-Digest: uUJtwNRP/W4GOjSEEQQa3yKBjGZYJTrFUSalVRVNOXA=
+
+Name: _locales/en/messages.json
+Digest-Algorithms: SHA1 SHA256
+SHA1-Digest: 5FzUSUqyV32qVMnDCKg3aLtiQw8=
+SHA256-Digest: XLZXsJrQv3wfp/opozg8lIa6KWCtl8mRhDz3+szI+8I=
+
+Name: _locales/pl/messages.json
+Digest-Algorithms: SHA1 SHA256
+SHA1-Digest: Rp/jQyOc6Sqd1/InzTrcaIkGpmk=
+SHA256-Digest: RAqK0ENd57i5DhlwOcogeafOEg+3QKV9rmUCeQTRZ0o=
+
+Name: src/hidingShortsTimeout.js
+Digest-Algorithms: SHA1 SHA256
+SHA1-Digest: vnvS2tRxETtl/oHa3gxyU5WA+QQ=
+SHA256-Digest: Ok23El0GmyeNkSzsWLidbBzB3fpaEq4Z6p34200XkOM=
+
+Name: src/utils.js
+Digest-Algorithms: SHA1 SHA256
+SHA1-Digest: 7cHvERkBPc2bivIneuiPlcP5KMg=
+SHA256-Digest: S/BF6nHPajtwfukT7A6K1R8NXxIIqNX7BGsx2/EE888=
+
+Name: src/hidingNonShorts.js
+Digest-Algorithms: SHA1 SHA256
+SHA1-Digest: cVaugNM5nE9KCwomT9bycR755QA=
+SHA256-Digest: 4KXfpQnzRZRzcEBly1PZZMfkOLBUHQJnHMc/ueEuKoA=
+
+Name: src/HidingShortsMore.js
+Digest-Algorithms: SHA1 SHA256
+SHA1-Digest: vMNp7bvtiS5a6BnmlDYN7PgLaNM=
+SHA256-Digest: gT20hLV8d2C0zDTCXpb+s80pg7hI8gDa+SC25rdW3VI=
+
+Name: src/closeShelfButton.js
+Digest-Algorithms: SHA1 SHA256
+SHA1-Digest: 6RCQUXjurX2uza33Zv9XjPz8PB4=
+SHA256-Digest: 4+DDLi7dZXTWwFVinw0Iv2mdoKRKm8xPyo2cMLOPkjc=
+
+Name: src/hidingNotifications.js
+Digest-Algorithms: SHA1 SHA256
+SHA1-Digest: 8n7lHJvYBYrNJnt6yc0TU5bot4s=
+SHA256-Digest: ihMu7V2o6pcccLMb1WfpGRBMZo7VlyzJkF2P53SMk40=
+
+Name: src/main.js
+Digest-Algorithms: SHA1 SHA256
+SHA1-Digest: j95coLqi+I/aGF0snTtl0AXFn00=
+SHA256-Digest: rAyAqmJHPEcHwerWfUAxGZV61GPuQ8ETRHo9BZWipD8=
+
+Name: src/background/background.js
+Digest-Algorithms: SHA1 SHA256
+SHA1-Digest: nUz2IZv1JYgTWJaD7kXeZPqiCz4=
+SHA256-Digest: QT1QpkwQVYW/HwDOeBkqZ3aF5qLNGHJcqglOmtRLalw=
+
+Name: src/menu/popup.js
+Digest-Algorithms: SHA1 SHA256
+SHA1-Digest: POE5GPP3554pwYt+X629KWBLJU8=
+SHA256-Digest: VtRSqFIMMigdX5zph5wnt/ESDFGHy8x0ULX4kXgga0g=
+
+Name: src/menu/popup.html
+Digest-Algorithms: SHA1 SHA256
+SHA1-Digest: /76FrRfudbbaBAVf+dmwwcY2Wms=
+SHA256-Digest: oMrdsYvMLVlMa8OU5Q2oTC6npULVwPIjR78G7pZKcJw=
+
+Name: src/menu/popup.css
+Digest-Algorithms: SHA1 SHA256
+SHA1-Digest: iigafRY/6i4Ff8mj5OCvOiPC3/k=
+SHA256-Digest: aS2SFJnyaUj2hp1n4v+LU/59t6fXmvHb8nRzMXsTJF0=
+
+Name: src/menu/permissions.js
+Digest-Algorithms: SHA1 SHA256
+SHA1-Digest: WaKX86P7jVazNxQVGDWSGHSLkNE=
+SHA256-Digest: 07eglgkTLv6wdympVcoSuFNVcgVxR/l8W2veyk/tKvU=
+
+Name: icons/GitHub-Mark-32px.png
+Digest-Algorithms: SHA1 SHA256
+SHA1-Digest: +r5T63L5ttPUfNla/zH/xFwv2/g=
+SHA256-Digest: JJUSG2hXeL0lHiuc7qQSTPmEeeyG59FZZY5H+nkPLA4=
+
+Name: icons/hideshort-64.png
+Digest-Algorithms: SHA1 SHA256
+SHA1-Digest: VcTfXTyiC5LzWJ5jGodLdr+56KA=
+SHA256-Digest: mI7yUdd15J2NkNHfX4a07u83ytHsS+EQAYI1Y9IzbhQ=
+

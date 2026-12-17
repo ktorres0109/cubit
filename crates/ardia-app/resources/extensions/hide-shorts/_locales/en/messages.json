@@ -1,0 +1,38 @@
+{
+    "extensionName": {"message": "Hide shorts for Youtube™"},
+    "extensionDescription": {"message": "Hides shorts from YouTube™ from home page, subscriptions and search results."},
+
+    "cfg_hide_videos": {"message": "Hide Shorts videos"},
+    "cfg_hide_tab": {"message": "Hide Shorts tab"},
+    "cfg_hide_notifications": {"message": "Hide Shorts notifications"},
+    "setting_text": {"message": "Options"},
+    "more_dropdown_text": {"message": "More"},
+    "setting_experimental_text": {"message": "Experimental"},
+    "settings_hiding_on_text": {"message": "Hiding on"},
+    "settings_performance_text": {"message": "Performance"},
+
+    "cfg_hide_videos_home": {"message": "Home page"},
+    "cfg_hide_videos_subscription": {"message": "Subscriptions page"},
+    "cfg_hide_videos_search": {"message": "Search page"},
+    "cfg_hide_videos_channel": {"message": "Channel's home page"},
+
+    "cfg_hide_shorts_timeout": {"message": "Timeout before rechecking videos (ms)"},
+    "cfg_hide_shorts_timeout_tooltip": {"message": "Don't allow checking for shorts more often than a specified time. Bigger timeout lowers page load but shorts might not get hidden immediately."},
+
+    "cfg_subscription_shelf_close_button": {"message": "Shorts section close button"},
+    "cfg_subscription_shelf_close_button_tooltip": {"message": "Adds a close button to the shorts section on the subscriptions page"},
+
+    "cfg_hide_short_videos": {"message": "Hide videos shorter than (s)"},
+    "cfg_hide_short_videos_tooltip": {"message": "Hides videos that are shorter than specified time in seconds."},
+
+    "cfg_hide_live_videos": {"message": "Hide Live videos"},
+    "cfg_hide_upcoming_videos": {"message": "Hide 'Upcoming' videos"},
+    "cfg_shorts_in_original_video_player": {"message": "Redirect to original video player"},
+    "cfg_hide_posts": {"message": "Hide posts"},
+    "cfg_hide_playables": {"message": "Hide Playables shelf"},
+
+    "cfg_custom_elements_to_hide_tooltip_text": {"message": "Hide elements matching entered 'selector'. More information in project Readme.md file."},
+    "cfg_custom_elements_to_hide_text": {"message": "Custom elements to hide"},
+    "cfg_active_text": {"message": "Active"},
+    "cfg_query_selector_textbox_text": {"message": "Selector"}
+}

@@ -1,0 +1,52 @@
+{
+  "manifest_version": 2,
+  "name": "Page Theme",
+  "version": "0.4.0",
+  "description": "Cubit's page theme: the user's site styles plus Dark Reader's dynamic dark mode for every other site. One mode per site.",
+  "icons": {
+    "48": "icon-128.png",
+    "96": "icon-128.png"
+  },
+  "permissions": [
+    "tabs",
+    "webNavigation",
+    "storage",
+    "<all_urls>"
+  ],
+  "background": {
+    "scripts": [
+      "polyfill.js",
+      "background.js"
+    ]
+  },
+  "browser_action": {
+    "default_title": "Page Theme",
+    "default_icon": "icon-128.png",
+    "default_popup": "popup.html"
+  },
+  "content_scripts": [
+    {
+      "matches": [
+        "http://*/*",
+        "https://*/*"
+      ],
+      "js": [
+        "polyfill.js",
+        "pre.js",
+        "darkreader.js",
+        "dark.js"
+      ],
+      "run_at": "document_start",
+      "all_frames": true
+    }
+  ],
+  "commands": {
+    "toggle_site": {
+      "suggested_key": {
+        "mac": "MacCtrl+Shift+T"
+      },
+      "description": "Turn the theme on or off for this site"
+    }
+  },
+  "key": "MIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEArLBehJrBIS6eb2BNy7KSyxun300iCE2hixDFdln7W535TzJvt/895R0rKzzVnuyNJDFw+Cxd1Gr7quqsfwKjluZa0RMz2zM+3i2VwXLtiOemKy26JYGq7kn+4+Yt0X4wLr32lnus9qDCYq026f9mPupdgSbhXrDtDEHcrufn+sP1TYQ31C7MigE44O1JzbYFAJnrD7eYhd9ilGpWOuwPiOHn22bF4RHB5d2hh/XfEc53VFLfOUvwgCeWaQVImc5KjoiJHOeFkCk1W+zMJfUL6qmAUQz8T/5hinPHgZVsVBYGI2nfXbPZ4UPj+Ug9WzEska9Irw0uKNbWa5dXDI6OXwIDAQAB"
+}

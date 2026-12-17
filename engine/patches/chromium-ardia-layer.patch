@@ -1,0 +1,11 @@
+diff --git a/chrome/BUILD.gn b/chrome/BUILD.gn
+--- a/chrome/BUILD.gn
++++ b/chrome/BUILD.gn
+@@ -1321,6 +1321,7 @@
+       "//chrome/browser:startup_data",
+       "//chrome/browser/lifetime",
+       "//chrome/browser/mac",
++      "//chrome/browser/ardia:exports",  # Ardia: engine/chromium
+       "//chrome/common:buildflags",
+       "//chrome/common:version_header",
+       "//chrome/common/profiler",

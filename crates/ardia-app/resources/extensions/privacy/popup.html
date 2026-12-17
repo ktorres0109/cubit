@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><title>Security Level</title><link rel="stylesheet" href="cubit.css">
+<style>
+.levels .row { cursor: default; }
+.levels .row:hover { background: var(--control); }
+.levels .row[aria-checked="true"] b { color: var(--accent); }
+.levels .tick { color: var(--accent); visibility: hidden; font-weight: 700; }
+.levels .row[aria-checked="true"] .tick { visibility: visible; }
+.row b { font-weight: 500; }
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute"><defs>
+  <symbol id="i-shield" viewBox="0 0 24 24"><path d="M12 2.5 20 5.5v6c0 4.8-3.3 8.5-8 10-4.7-1.5-8-5.2-8-10v-6Z" fill="currentColor" stroke="none"/></symbol>
+</defs></svg>
+<div class="head">
+  <span class="mark"><svg><use href="#i-shield"/></svg></span>
+  <div class="t"><b>Security Level</b><small>Every site, like Tor Browser's</small></div>
+</div>
+<div class="group levels" role="radiogroup" aria-label="Security level">
+  <div class="row" role="radio" data-level="standard" tabindex="0"><span><b>Standard</b><small>Ads and trackers blocked, fingerprint protection. Everything works.</small></span><span class="tick">✓</span></div>
+  <div class="row" role="radio" data-level="strict" tabindex="0"><span><b>Strict</b><small>Also blocks third-party cookies and WebRTC outside a proxy. Some logins and video calls may break.</small></span><span class="tick">✓</span></div>
+  <div class="row" role="radio" data-level="maximum" tabindex="0"><span><b>Maximum</b><small>Strict, and JavaScript is off on every site you don't allow. Many sites break.</small></span><span class="tick">✓</span></div>
+</div>
+<div class="group" id="sitegroup" hidden>
+  <div class="row"><span><b>Allow JavaScript here</b><small id="host"></small></span>
+    <label class="sw"><input type="checkbox" id="allow"><i></i></label></div>
+</div>
+<p class="desc">Changes reload this page.</p>
+<script src="popup.js"></script>
+</body></html>

@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="en"><head>
+<script src="/polyfill.js"></script><meta charset="utf-8"><title>Page Theme</title><link rel="stylesheet" href="cubit.css">
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute"><defs>
+  <symbol id="i-auto" viewBox="0 0 24 24"><path d="M12 3a9 9 0 1 0 0 18z" fill="currentColor" stroke="none"/><circle cx="12" cy="12" r="9"/></symbol>
+  <symbol id="i-dark" viewBox="0 0 24 24"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z"/></symbol>
+  <symbol id="i-theme" viewBox="0 0 24 24"><path d="M12 3a9 9 0 0 0 0 18c1.1 0 1.7-.8 1.7-1.7 0-1.2-1-1.6-1-2.6 0-.9.8-1.7 1.7-1.7H16a5 5 0 0 0 5-5C21 6.3 17 3 12 3z"/><circle cx="7.5" cy="11" r="1.2" fill="currentColor"/><circle cx="10.5" cy="7" r="1.2" fill="currentColor"/><circle cx="15.5" cy="7.5" r="1.2" fill="currentColor"/></symbol>
+  <symbol id="i-invert" viewBox="0 0 24 24"><path d="M12 3c3 4 6 6.5 6 10a6 6 0 0 1-12 0c0-3.5 3-6 6-10z"/><path d="M12 19a6 6 0 0 0 6-6c0-3.5-3-6-6-10z" fill="currentColor" stroke="none"/></symbol>
+  <symbol id="i-off" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></symbol>
+  <symbol id="i-chev" viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></symbol>
+  <symbol id="i-moon" viewBox="0 0 24 24"><path d="M20.5 14.6A8.6 8.6 0 0 1 9.4 3.5a8.6 8.6 0 1 0 11.1 11.1z"/></symbol>
+</defs></svg>
+
+<div class="head">
+  <span class="mark"><svg><use href="#i-moon"/></svg></span>
+  <div class="t"><b>Page Theme</b><small id="host">This page</small></div>
+  <span class="pill" id="status"><i></i><span id="statusText"></span></span>
+</div>
+
+<div class="section" id="sitecard">
+  <div class="seg" role="radiogroup" aria-label="Look for this site">
+    <button class="opt" data-mode="auto" role="radio"><svg class="i"><use href="#i-auto"/></svg>Auto</button>
+    <button class="opt" data-mode="dark" role="radio"><svg class="i"><use href="#i-dark"/></svg>Dark</button>
+    <button class="opt" data-mode="theme" role="radio"><svg class="i"><use href="#i-theme"/></svg>Styled</button>
+    <button class="opt" data-mode="filter" role="radio"><svg class="i"><use href="#i-invert"/></svg>Invert</button>
+    <button class="opt" data-mode="off" role="radio"><svg class="i"><use href="#i-off"/></svg>Off</button>
+  </div>
+  <p class="desc" id="modeDesc"></p>
+</div>
+
+<div class="section paper" id="paper" hidden>
+  <div class="label">Document page</div>
+  <div class="seg" role="radiogroup" aria-label="Google Docs page color">
+    <button data-paper="white" role="radio"><span class="chip" style="background:#fff"></span>White</button>
+    <button data-paper="dim" role="radio"><span class="chip" style="background:#b9b3a8"></span>Dim</button>
+    <button data-paper="dark" role="radio"><span class="chip" style="background:#242424"></span>Dark</button>
+  </div>
+  <p class="desc" id="paperDesc"></p>
+</div>
+
+<div class="group" id="docsgroup" hidden>
+  <label class="row"><span>Docs Look<small>Makes this chat look like a Google Doc · ⌥⇧X hides the page</small></span><span class="sw"><input type="checkbox" id="docs"><i></i></span></label>
+</div>
+
+<div class="group">
+  <details id="tune">
+    <summary><span>Colors and brightness</span><svg class="i chev"><use href="#i-chev"/></svg></summary>
+    <div class="inner">
+      <div class="foot-row">
+        <span class="note" id="scopeNote"></span>
+        <div class="seg small" role="radiogroup" aria-label="Apply to">
+          <button data-scope="all" role="radio">All sites</button>
+          <button data-scope="site" role="radio">This site</button>
+        </div>
+      </div>
+      <label class="slider"><span>Brightness</span><input type="range" id="brightness" min="50" max="150"><output></output></label>
+      <label class="slider"><span>Contrast</span><input type="range" id="contrast" min="50" max="150"><output></output></label>
+      <label class="slider"><span>Sepia</span><input type="range" id="sepia" min="0" max="100"><output></output></label>
+      <label class="slider"><span>Grayscale</span><input type="range" id="grayscale" min="0" max="100"><output></output></label>
+      <div class="colors">
+        <span>Background</span><div class="swatches" id="bgs"></div>
+        <span>Text</span><div class="swatches" id="texts"></div>
+      </div>
+      <div class="foot-row"><span></span><button class="link" id="reset">Reset</button></div>
+    </div>
+  </details>
+  <label class="row"><span>Restyle dark sites too<small>Also darkens sites that are already dark</small></span><span class="sw"><input type="checkbox" id="override"><i></i></span></label>
+  <details id="changed" hidden>
+    <summary><span id="changedLabel">Sites you changed</span><svg class="i chev"><use href="#i-chev"/></svg></summary>
+    <div class="sites" id="list"></div>
+  </details>
+  <label class="row"><span>Page Theme<small>Off turns it off on every site</small></span><span class="sw"><input type="checkbox" id="enabled"><i></i></span></label>
+</div>
+
+<div class="foot"><span>Turn this site on or off</span><kbd>⌃⇧T</kbd></div>
+<script src="popup.js"></script>
+</body></html>

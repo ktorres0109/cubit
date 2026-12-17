@@ -1,0 +1,22 @@
+{
+  "manifest_version": 2,
+  "name": "Cubit New Tab",
+  "version": "3.12",
+  "description": "Minimal new tab: greeting, clock, weather, today's tasks (synced with Apple Reminders), recently closed tabs and sticky notes.",
+  "chrome_url_overrides": {
+    "newtab": "newtab.html"
+  },
+  "permissions": [
+    "sessions",
+    "tabs",
+    "search",
+    "nativeMessaging",
+    "https://api.open-meteo.com/*",
+    "http://127.0.0.1:9/*"
+  ],
+  "icons": {
+    "48": "icon-128.png",
+    "96": "icon-128.png"
+  },
+  "key": "MIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEA2mDBD/zoW7vGUKzaJZxI6H4GaZX21RQy7iCmCRKNpGZEuQEJvqepAWFwQXgcHvbuB2IsxyPoXSLywhbqR8ZqnLcXTXUhR60j2hKY4xJTbPmGr2iNqsJbxYaAG6EacplmIBXQoOstxeYraqo/HIw2+CYWQ4YktunQ1DYb2PIBFpTZW0J+lZMhgyYW0Y8MYIH0pfhCY16p9yPnj/GXNMjtwSz9F+CafpL7I+XFkeFdwsWWZrxC9okA/An1k8tzKCvgZLBMwCFmVBp9Y7Xed050E4/k8RD9C8Rj9grmZ8N5Grl4rrBu/scYEyk6Gmvn7qAcgal9YEaHp2T5fz+edWHzAwIDAQAB"
+}

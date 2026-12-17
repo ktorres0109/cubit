@@ -1,0 +1,96 @@
+--- a/chrome/browser/ui/extensions/extension_side_panel_utils.cc
++++ b/chrome/browser/ui/extensions/extension_side_panel_utils.cc
+@@ -4,6 +4,8 @@
+ 
+ #include "chrome/browser/ui/extensions/extension_side_panel_utils.h"
+ 
++#include "ardia/core/ac_hooks.h"  // nogncheck
++
+ #include "chrome/browser/tab_list/tab_list_interface.h"
+ #include "chrome/browser/ui/browser_window/public/browser_window_interface.h"
+ #include "chrome/browser/ui/side_panel/side_panel_entry.h"
+@@ -14,6 +16,14 @@
+ #include "content/public/browser/web_contents.h"
+ #include "extensions/common/extension_id.h"
+ 
++// Ardia: ArdiaCore (engine/ardiacore) shows extension side panels in its own
++// panel for the tabs it hosts.
++bool (*g_ardia_extension_side_panel)(
++    BrowserWindowInterface* browser_window,
++    content::WebContents* web_contents,
++    const extensions::ExtensionId& extension_id,
++    bool open) = nullptr;
++
+ namespace extensions::side_panel_util {
+ 
+ namespace {
+@@ -57,6 +67,13 @@
+     return;
+   }
+ 
++  // Ardia: ArdiaCore may draw extension side panels itself.
++  if (g_ardia_extension_side_panel &&
++      g_ardia_extension_side_panel(browser_window, nullptr, extension_id,
++                                       /*open=*/true)) {
++    return;
++  }
++
+   SidePanelUI* side_panel_ui = SidePanelUI::From(browser_window);
+   if (!side_panel_ui) {
+     return;
+@@ -71,6 +88,13 @@
+ void OpenGlobalExtensionSidePanel(BrowserWindowInterface& browser_window,
+                                   content::WebContents* web_contents,
+                                   const ExtensionId& extension_id) {
++  // Ardia: ArdiaCore may draw extension side panels itself.
++  if (g_ardia_extension_side_panel &&
++      g_ardia_extension_side_panel(&browser_window, web_contents, extension_id,
++                                       /*open=*/true)) {
++    return;
++  }
++
+   SidePanelUI* side_panel_ui = SidePanelUI::From(&browser_window);
+   if (!side_panel_ui) {
+     return;
+@@ -144,6 +168,13 @@
+ void OpenContextualExtensionSidePanel(BrowserWindowInterface& browser_window,
+                                       content::WebContents& web_contents,
+                                       const ExtensionId& extension_id) {
++  // Ardia: ArdiaCore may draw extension side panels itself.
++  if (g_ardia_extension_side_panel &&
++      g_ardia_extension_side_panel(&browser_window, &web_contents, extension_id,
++                                       /*open=*/true)) {
++    return;
++  }
++
+   SidePanelEntry::Key extension_key =
+       SidePanelEntry::Key(SidePanelEntry::Id::kExtension, extension_id);
+ 
+@@ -175,6 +206,13 @@
+     return;
+   }
+ 
++  // Ardia: ArdiaCore may draw extension side panels itself.
++  if (g_ardia_extension_side_panel &&
++      g_ardia_extension_side_panel(browser_window, nullptr, extension_id,
++                                       /*open=*/false)) {
++    return;
++  }
++
+   SidePanelUI* side_panel_ui = SidePanelUI::From(browser_window);
+   SidePanelEntry::Key extension_key =
+       SidePanelEntry::Key(SidePanelEntry::Id::kExtension, extension_id);
+@@ -212,6 +250,13 @@
+     return;
+   }
+ 
++  // Ardia: ArdiaCore may draw extension side panels itself.
++  if (g_ardia_extension_side_panel &&
++      g_ardia_extension_side_panel(browser_window, web_contents, extension_id,
++                                       /*open=*/false)) {
++    return;
++  }
++
+   const SidePanelEntry::Key extension_key(SidePanelEntry::Id::kExtension,
+                                           extension_id);
+ 

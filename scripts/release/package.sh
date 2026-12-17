@@ -1,0 +1,49 @@
+#!/usr/bin/env bash
+set -euo pipefail
+
+usage="usage: [ARDIA_ARCH=arm64|x86_64] scripts/release/package.sh <dist> <version> <identity> [--zip-only|--dmg-only]  (the update zip and the signed DMG of <dist>/export/Ardia.app, named Ardia-<version>-x86_64 for the Intel app)"
+dist="${1:?$usage}"
+version="${2:?$usage}"
+identity="${3:?$usage}"
+mode="${4:-all}"
+case "$mode" in all | --zip-only | --dmg-only) ;; *) echo "error: unknown mode $mode ($usage)" >&2; exit 1 ;; esac
+. "$(dirname "$0")/lib.sh"
+stem="$(mac_asset_stem "$version")"
+app="$dist/export/Ardia.app"
+dmg="$dist/$stem.dmg"
+
+if [ "$mode" != --dmg-only ]; then
+  echo "==> Package zip"
+  ditto -c -k --keepParent "$app" "$dist/$stem.zip"
+fi
+if [ "$mode" = --zip-only ]; then
+  exit 0
+fi
+echo "==> Package DMG"
+staging="$dist/dmg"
+mkdir -p "$staging"
+ditto "$app" "$staging/Ardia.app"
+ln -s /Applications "$staging/Applications"
+cp "$root/scripts/dmg/background.tiff" "$staging/.background.tiff"
+cp "$root/scripts/dmg/DS_Store" "$staging/.DS_Store"
+cp "$app/Contents/Resources/AppIcon.icns" "$staging/.VolumeIcon.icns"
+mkdir -p "$staging/.fseventsd" && touch "$staging/.fseventsd/no_log"
+dmg_rw="$dist/dmg-rw.dmg" dmg_mnt="$dist/dmg-mnt"
+rm -rf "$dmg_rw" "$dmg_mnt" && mkdir "$dmg_mnt"
+hdiutil create -volname Ardia -srcfolder "$staging" -format UDRW -ov "$dmg_rw" >/dev/null
+ardia_ls_forget "$staging"
+rm -rf "$staging"
+hdiutil attach "$dmg_rw" -nobrowse -noautoopen -noverify -mountpoint "$dmg_mnt" >/dev/null
+SetFile -a C "$dmg_mnt" || { hdiutil detach "$dmg_mnt" -force >/dev/null; die "couldn't flag the volume's icon"; }
+dmg_mounted() { mount | grep -F " on $(cd "$dmg_mnt" && pwd -P) (" >/dev/null; }
+for attempt in 1 2 3 4 5; do
+  hdiutil detach "$dmg_mnt" >/dev/null 2>&1
+  dmg_mounted || break
+  [ "$attempt" = 5 ] && { hdiutil detach "$dmg_mnt" -force >/dev/null 2>&1; dmg_mounted && die "couldn't eject $dmg_mnt"; }
+  sleep 2
+done
+dmg_chunks=(-imagekey udif-chunk-size=8192)
+[ "${ARDIA_DMG_CHUNK:-on}" = off ] && dmg_chunks=()
+hdiutil convert "$dmg_rw" -format ULFO ${dmg_chunks[@]+"${dmg_chunks[@]}"} -ov -o "$dmg" >/dev/null
+rm -rf "$dmg_rw" "$dmg_mnt"
+sign_as "$identity" "$dmg"

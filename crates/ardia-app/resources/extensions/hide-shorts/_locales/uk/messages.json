@@ -1,0 +1,39 @@
+{
+    "extensionName": {"message": "Приховати шорти для Youtube™"},
+    "extensionDescription": {"message": "Приховує шорти з YouTube™ з домашньої сторінки, підписок і результатів пошуку."},
+    
+    "cfg_hide_videos": {"message": "Приховати відео Шорти"},
+    "cfg_hide_tab": {"message": "Приховати вкладку Шорти"},
+    "cfg_hide_notifications": {"message": "Приховати сповіщення про шорти"},
+    "setting_text": {"message": "Опції"},
+    "more_dropdown_text": {"message": "Більше"},
+    "setting_experimental_text": {"message": "Експериментальний"},
+    "settings_hiding_on_text": {"message": "Приховати на"},
+    "settings_performance_text": {"message": "Продуктивність"},
+    
+    "cfg_hide_videos_home": {"message": "Домашня сторінка"},
+    "cfg_hide_videos_subscription": {"message": "Сторінка підписок"},
+    "cfg_hide_videos_search": {"message": "Сторінка пошуку"},
+    "cfg_hide_videos_channel": {"message": "Домашня сторінка каналу"},
+
+    "cfg_hide_shorts_timeout": {"message": "Тайм-аут перед повторною перевіркою відео (мс)"},
+    "cfg_hide_shorts_timeout_tooltip": {"message": "Не дозволяйте перевіряти шорти частіше, ніж через певний час. Більший таймаут зменшує завантаження сторінки, але шорти можуть бути приховані не одразу."},
+
+    "cfg_subscription_shelf_close_button": {"message": "Кнопка закриття розділу шортів"},
+    "cfg_subscription_shelf_close_button_tooltip": {"message": "Додає кнопку закриття до розділу шортів на сторінці підписки"},
+
+    "cfg_hide_short_videos": {"message": "Сховати відео, коротше за (s)"},
+    "cfg_hide_short_videos_tooltip": {"message": "Приховує відео, які коротші за вказаний час у секундах."},
+
+    "cfg_hide_live_videos": {"message": "Приховати 'живі' відео"},
+    "cfg_hide_upcoming_videos": {"message": "Приховати 'майбутні' відео"},
+    "cfg_shorts_in_original_video_player": {"message": "Перенаправлення на оригінальний відеоплеєр"},
+    "cfg_hide_posts": {"message": "Приховати публікації"},
+    "cfg_hide_playables": {"message": "Приховати полицю Playables"},
+
+    "cfg_custom_elements_to_hide_tooltip_text": {"message": "Приховати елементи, що відповідають введеному «селектору». Більше інформації у файлі Readme.md проекту"},
+    "cfg_custom_elements_to_hide_text": {"message": "Користувацькі елементи для приховування"},
+    "cfg_active_text": {"message": "Активний"},
+    "cfg_query_selector_textbox_text": {"message": "Селектор"}
+
+}

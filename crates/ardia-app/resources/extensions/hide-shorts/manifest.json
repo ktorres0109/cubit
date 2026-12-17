@@ -1,0 +1,48 @@
+{
+  "manifest_version": 2,
+  "version": "1.11.0",
+  "name": "__MSG_extensionName__",
+  "description": "__MSG_extensionDescription__",
+  "icons": {
+    "64": "icons/hideshort-64.png"
+  },
+  "permissions": [
+    "storage"
+  ],
+  "optional_permissions": [
+    "tabs"
+  ],
+  "content_scripts": [
+    {
+      "matches": [
+        "*://*.youtube.com/*"
+      ],
+      "js": [
+        "polyfill.js",
+        "./src/utils.js",
+        "./src/closeShelfButton.js",
+        "./src/hidingNonShorts.js",
+        "./src/hidingNotifications.js",
+        "./src/hidingShortsTimeout.js",
+        "./src/HidingShortsMore.js",
+        "./src/main.js"
+      ],
+      "run_at": "document_idle"
+    }
+  ],
+  "background": {
+    "scripts": [
+      "polyfill.js",
+      "./src/background/background.js"
+    ]
+  },
+  "default_locale": "en",
+  "browser_action": {
+    "default_icon": {
+      "64": "icons/hideshort-64.png"
+    },
+    "default_title": "Hide-Shorts",
+    "default_popup": "./src/menu/popup.html"
+  },
+  "key": "MIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEA3NZu2g4N2r7pVltF4SnhTMe7/vX3fUfeFc0OqAI95fLqAzrRxutv3SMlTgBw4DET4fGeu8pkSRO9vtl0Jm0xQaVQOsz+ZiXZhV6vvxjCo+S+8i2d6xzPa6Sq1JM80xDll707bzKlFdk2ZV9/tDJKQf8cvflTUvtpfHNKLu0jmgtjUiPCo1wp8r0Rc4sUU9W6PWDJ/EBWZjIhJTUqcD6Y4qYQCjUn+xrQp/6vLAHBwXIrTn0KsywAMvurWvaF3vqoMjJ6WXwvDu8OewFmgvApFrr6fV/JPmnNmHv1vgWF9D8TWln22NLTynJabP+1odKRqnOIHuVGqcy0T0oQpj8OSQIDAQAB"
+}

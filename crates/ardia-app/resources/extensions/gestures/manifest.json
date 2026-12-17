@@ -1,0 +1,22 @@
+{
+  "manifest_version": 3,
+  "name": "Cubit Gestures",
+  "version": "1.2.0",
+  "description": "Vivaldi-style mouse gestures: hold Option and drag. Left back, right forward, down new tab, down then right close tab, up then down reload.",
+  "background": {
+    "service_worker": "background.js"
+  },
+  "content_scripts": [
+    {
+      "matches": [
+        "<all_urls>"
+      ],
+      "js": [
+        "gestures.js"
+      ],
+      "run_at": "document_start",
+      "all_frames": false
+    }
+  ],
+  "key": "MIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEA05QMVWw2v7t+ijJW4gPqcbQWWRVktUoa6SlINa1jpcMratRWRLqKKEY26F6J2FxEAglQgLdJFef7lXLw6DavqWUZjLV9nUXHPSLpP8Xjvhr5OwZ+z3WoOcySEGjozV+obKRoUk7/xz1tK1LONtz3VfhTrWhnwOSQS3QuzE10X/x7K9fLPd3uaS7HQrtZ1JhrzXoHut+56RAnoXfAFBUDHi6klP5CX/+cioN/ztevNRpR7icB0ip5PVY5765Lc2WbgAy2PyqEZ9FE4V5QVGRFJvyzULD7q+QB6aPMrpfQ9nsM6E0tAx30K3qPLlu1Uk7SceObIv5VDTZ1HOLR6WPjxwIDAQAB"
+}

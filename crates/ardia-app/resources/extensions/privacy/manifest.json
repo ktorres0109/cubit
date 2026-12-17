@@ -1,0 +1,60 @@
+{
+  "manifest_version": 3,
+  "name": "Cubit Privacy",
+  "version": "1.4.0",
+  "description": "Fingerprint protection, Global Privacy Control, WebRTC IP leak protection and security levels.",
+  "content_scripts": [
+    {
+      "matches": [
+        "<all_urls>"
+      ],
+      "js": [
+        "spoof.js"
+      ],
+      "run_at": "document_start",
+      "all_frames": true,
+      "match_about_blank": true,
+      "match_origin_as_fallback": true,
+      "world": "MAIN"
+    },
+    {
+      "matches": [
+        "<all_urls>"
+      ],
+      "js": [
+        "guard.js"
+      ],
+      "run_at": "document_start",
+      "all_frames": false
+    }
+  ],
+  "permissions": [
+    "declarativeNetRequest",
+    "privacy",
+    "contentSettings",
+    "storage",
+    "tabs"
+  ],
+  "host_permissions": [
+    "<all_urls>"
+  ],
+  "background": {
+    "service_worker": "background.js"
+  },
+  "declarative_net_request": {
+    "rule_resources": [
+      {
+        "id": "cubit_privacy",
+        "enabled": true,
+        "path": "rules.json"
+      }
+    ]
+  },
+  "action": {
+    "default_popup": "popup.html",
+    "default_icon": {
+      "128": "icon-128.png"
+    }
+  },
+  "key": "MIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEAyypG4OH90tp4I02WUqvaBZVUe9HVva+8pkgJ64Ne6UbaFEHbSU6QPbJNxMnc4sO6jUdgo43JpootSu6qdRO9FHS/3l7EiHsaM8SxxdMdSp2iuTr+1WdHjnfZlKEY7F4cvVZmoCnGM1Z4Lvo5m7unSzjwIWGXTYqblx+QrcQ/zSIWoUCp8kVQxPk5Bel1CVUcNh3+vLyVuKPI6m3hogpI10KJBtdg/yVHWaO6jMr6Drqfy1rnAiBV1QVh/WglDMcVbj9C2V877etcaYwQu/2EiSOf7bSsO5d+rzdxfZ2bfjVcIfY6zXTJvinnjZjCLeolivvTtS8e75cj+QtArdukHQIDAQAB"
+}

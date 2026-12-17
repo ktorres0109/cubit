@@ -1,0 +1,207 @@
+<!doctype html>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>__TITLE__</title>
+<style>
+  :root { color-scheme: light dark; --bar: #f6f6f7; --fg: #1c1c1e; --bg: #e8e8ea; --page: #ffffff; }
+  @media (prefers-color-scheme: dark) { :root { --bar: #1f1f21; --fg: #e8e8ea; } }
+  body { margin: 0; background: var(--bg); color: var(--fg); font: 14px system-ui, sans-serif; }
+  #ctrl { position: sticky; top: 0; display: flex; flex-wrap: wrap; align-items: center; gap: 6px 18px; padding: 5px 10px; background: var(--bar); z-index: 2; font-size: 12px; }
+  #ctrl [role="group"] { display: flex; align-items: center; gap: 4px; }
+  #ctrl button { display: flex; align-items: center; gap: 5px; border: 1px solid #8886; padding: 2px 9px; border-radius: 6px; background: transparent; color: inherit; cursor: pointer; font: inherit; }
+  #ctrl button[aria-pressed="true"] { border-color: #0a84ff; box-shadow: 0 0 0 1px #0a84ff; }
+  #ctrl i { width: 10px; height: 10px; border-radius: 50%; border: 1px solid #8888; }
+  #ctrl input { width: 26px; height: 22px; padding: 1px 2px; border: 1px solid #8886; border-radius: 4px; background: none; cursor: pointer; }
+  #zoom-shown { min-width: 36px; text-align: center; font-variant-numeric: tabular-nums; }
+  #outline { max-width: 220px; font: inherit; color: inherit; background: transparent; border: 1px solid #8886; border-radius: 6px; padding: 2px 4px; }
+  #outline[hidden] { display: none; }
+  #page-shown { margin-left: auto; opacity: .7; font-variant-numeric: tabular-nums; }
+  #msg { padding: 24px; }
+  #tabs { position: sticky; top: 33px; display: flex; gap: 4px; padding: 6px; background: var(--bar); z-index: 1; }
+  #tabs[hidden] { display: none; }
+  #tabs button { border: 0; padding: 4px 10px; border-radius: 6px; background: transparent; color: inherit; cursor: pointer; font: inherit; }
+  #tabs button[aria-pressed="true"] { background: var(--bg); font-weight: 600; }
+  #sheet { overflow: auto; padding: 12px; }
+  #sheet table { border-collapse: collapse; background: var(--page); color: #000; }
+  #sheet td { border: 1px solid #8888; padding: 2px 6px; white-space: pre; }
+  pre { margin: 16px; padding: 16px; white-space: pre-wrap; word-break: break-word; font: 13px ui-monospace, monospace; background: var(--page); color: #000; }
+  section.slide { position: relative; overflow: hidden; margin: 20px auto; box-shadow: 0 1px 8px #0005; }
+  .docx-wrapper { background: var(--bg) !important; }
+  .docx-wrapper > section.docx { background: var(--page) !important; color: #000; }
+  @media screen {
+    .ink section.docx, .ink section.docx *, .ink #sheet table, .ink pre { color: #e3e3e3 !important; }
+    .ink section.docx * { background-color: transparent !important; }
+    .ink section.docx a, .ink section.docx a * { color: #8ab4f8 !important; }
+  }
+  @media print {
+    #ctrl, #tabs { display: none !important; }
+    body, pre, #sheet table { background: #fff !important; }
+    section.slide { margin: 0 !important; box-shadow: none !important; break-after: page; print-color-adjust: exact; }
+    .docx-wrapper { background: none !important; padding: 0 !important; }
+    .docx-wrapper > section.docx { background: #fff !important; box-shadow: none !important; margin: 0 !important; break-after: page; }
+  }
+</style>
+<div id="ctrl">
+  <div role="group" aria-label="Background color">
+    <span>Background</span>
+    <button data-bg="#121212"><i style="background:#121212"></i>Dark</button>
+    <button data-bg="#e8e8ea"><i style="background:#e8e8ea"></i>Light</button>
+    <input type="color" id="bg-pick" aria-label="Custom background color">
+  </div>
+  <div role="group" aria-label="Page color">
+    <span>Page</span>
+    <button data-page="#ffffff"><i style="background:#ffffff"></i>White</button>
+    <button data-page="#b9b3a8"><i style="background:#b9b3a8"></i>Dim</button>
+    <button data-page="#242424"><i style="background:#242424"></i>Dark</button>
+    <input type="color" id="page-pick" aria-label="Custom page color">
+  </div>
+  <button id="rst">Reset</button>
+  <div role="group" aria-label="Zoom">
+    <button id="zoom-out" aria-label="Zoom out">−</button>
+    <span id="zoom-shown">100%</span>
+    <button id="zoom-in" aria-label="Zoom in">+</button>
+  </div>
+  <select id="outline" aria-label="Go to heading" hidden></select>
+  <span id="page-shown" hidden></span>
+</div>
+<div id="msg">Loading…</div>
+<div id="tabs" hidden></div>
+<div id="out"></div>
+<script src="lib/jszip.min.js"></script>
+<script src="lib/docx-preview.min.js"></script>
+<script src="lib/xlsx.full.min.js"></script>
+<script src="lib/pptx-view.js"></script>
+<script>const DOC = __DOC__;</script>
+<script>
+(async () => {
+  const root = document.documentElement;
+  const out = document.getElementById("out");
+  const pickers = { bg: document.getElementById("bg-pick"), page: document.getElementById("page-pick") };
+  const system = matchMedia("(prefers-color-scheme: dark)");
+  const KEY = "docview-colors";
+  let chosen = {};
+  try { chosen = JSON.parse(localStorage.getItem(KEY)) || {}; } catch {}
+
+  const isDark = (hex) => {
+    const n = parseInt(hex.slice(1), 16);
+    return 0.299 * (n >> 16) + 0.587 * ((n >> 8) & 255) + 0.114 * (n & 255) < 128;
+  };
+
+  function paint() {
+    const colors = { ...(system.matches ? { bg: "#121212", page: "#242424" } : { bg: "#e8e8ea", page: "#ffffff" }), ...chosen };
+    for (const [name, value] of Object.entries(colors)) {
+      root.style.setProperty("--" + name, value);
+      pickers[name].value = value;
+      for (const b of document.querySelectorAll(`[data-${name}]`)) b.setAttribute("aria-pressed", b.dataset[name] === value);
+    }
+    root.classList.toggle("ink", isDark(colors.page));
+  }
+
+  function choose(name, value) {
+    chosen[name] = value;
+    try { localStorage.setItem(KEY, JSON.stringify(chosen)); } catch {}
+    paint();
+  }
+
+  for (const name of ["bg", "page"]) {
+    pickers[name].oninput = () => choose(name, pickers[name].value);
+    for (const b of document.querySelectorAll(`[data-${name}]`)) b.onclick = () => choose(name, b.dataset[name]);
+  }
+  document.getElementById("rst").onclick = () => {
+    chosen = {};
+    try { localStorage.removeItem(KEY); } catch {}
+    paint();
+  };
+  system.addEventListener("change", paint);
+  paint();
+
+  const ZOOM_KEY = "docview-zoom";
+  const zoomShown = document.getElementById("zoom-shown");
+  let zoom = 100;
+  try { zoom = Math.min(200, Math.max(50, Number(localStorage.getItem(ZOOM_KEY)) || 100)); } catch {}
+  function applyZoom(next) {
+    zoom = Math.min(200, Math.max(50, next));
+    out.style.zoom = zoom / 100;
+    zoomShown.textContent = zoom + "%";
+    try { localStorage.setItem(ZOOM_KEY, String(zoom)); } catch {}
+  }
+  document.getElementById("zoom-out").onclick = () => applyZoom(zoom - 10);
+  document.getElementById("zoom-in").onclick = () => applyZoom(zoom + 10);
+  zoomShown.ondblclick = () => applyZoom(100);
+  applyZoom(zoom);
+
+  const pageShown = document.getElementById("page-shown");
+  function showPage() {
+    const pages = out.querySelectorAll("section.docx, section.slide");
+    if (pages.length < 2) return void (pageShown.hidden = true);
+    const top = document.getElementById("ctrl").getBoundingClientRect().bottom;
+    let current = 1, most = -1;
+    pages.forEach((page, i) => {
+      const box = page.getBoundingClientRect();
+      const seen = Math.min(box.bottom, innerHeight) - Math.max(box.top, top);
+      if (seen > most) { most = seen; current = i + 1; }
+    });
+    pageShown.hidden = false;
+    pageShown.textContent = `${DOC.ext === "pptx" ? "Slide" : "Page"} ${current} of ${pages.length}`;
+  }
+  addEventListener("scroll", showPage, { passive: true });
+  addEventListener("resize", showPage);
+
+  const outline = document.getElementById("outline");
+  function fillOutline() {
+    const heads = [...out.querySelectorAll('section.docx p[class*="_heading"], section.docx p[class*="_title"]')]
+      .filter((h) => h.textContent.trim());
+    if (!heads.length) return;
+    outline.append(new Option("Contents", ""));
+    heads.forEach((h, i) => {
+      const level = Number((h.className.match(/_heading(\d)/) || [])[1]) || 1;
+      outline.append(new Option("\u2003".repeat(level - 1) + h.textContent.trim().slice(0, 80), i));
+    });
+    outline.onchange = () => {
+      const h = heads[outline.value];
+      if (h) h.scrollIntoView({ block: "start" }), scrollBy(0, -document.getElementById("ctrl").offsetHeight - 8);
+      outline.value = "";
+    };
+    outline.hidden = false;
+  }
+
+  const msg = document.getElementById("msg");
+  const tabs = document.getElementById("tabs");
+  try {
+    const bin = atob(DOC.b64), buf = new Uint8Array(bin.length);
+    for (let i = 0; i < bin.length; i++) buf[i] = bin.charCodeAt(i);
+    msg.remove();
+    if (DOC.ext === "docx") {
+      await docx.renderAsync(buf, out, out, { ignoreLastRenderedPageBreak: false });
+      showPage();
+      fillOutline();
+    } else if (DOC.ext === "pptx") {
+      await pptxView.render(buf, out);
+      showPage();
+    } else if (DOC.ext === "md" || DOC.ext === "markdown") {
+      const pre = document.createElement("pre");
+      pre.textContent = new TextDecoder().decode(buf);
+      out.append(pre);
+    } else {
+      const wb = XLSX.read(buf, { type: "array" });
+      const box = document.createElement("div");
+      box.id = "sheet";
+      out.append(box);
+      const show = (name) => {
+        box.innerHTML = XLSX.utils.sheet_to_html(wb.Sheets[name]);
+        [...tabs.children].forEach((b) => b.setAttribute("aria-pressed", b.textContent === name));
+      };
+      tabs.hidden = wb.SheetNames.length < 2;
+      for (const name of wb.SheetNames) {
+        const b = document.createElement("button");
+        b.textContent = name;
+        b.onclick = () => show(name);
+        tabs.append(b);
+      }
+      show(wb.SheetNames[0]);
+    }
+  } catch (e) {
+    (document.getElementById("msg") || out.appendChild(Object.assign(document.createElement("div"), { id: "msg" }))).textContent = "Can't display this file: " + e.message;
+  }
+})();
+</script>

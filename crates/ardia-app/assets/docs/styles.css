@@ -1,0 +1,1162 @@
+/* AI Screen Disguise. Every rule is scoped to #asd-root or to our own
+   data-asd-* attributes on <html>, so nothing leaks into the host page. */
+
+/* Before settings load: hide the site so it never flashes. */
+html[data-asd-preload] {
+  background: #f9fbfd !important;
+}
+html[data-asd-preload] > body {
+  opacity: 0 !important;
+}
+/* While the overlay is up: stop the page's own scrollbar showing beside it. */
+html[data-asd-on] {
+  overflow: hidden !important;
+}
+
+/* Reset: undo host-page styles inside the overlay. Our rules below are more
+   specific (#id + class/element) and win over this. SVG internals are left
+   alone: `all` would also wipe geometry like `d`, which is a CSS property. */
+#asd-root,
+#asd-root :where(:not(svg, svg *)) {
+  all: revert;
+  box-sizing: border-box;
+}
+#asd-root [hidden] {
+  display: none !important;
+}
+
+#asd-root {
+  --asd-bg: #f9fbfd;
+  --asd-bar: #f0f4f9;
+  --asd-ink: #1f1f1f;
+  --asd-icon: #444746;
+  --asd-line: #c7c7c7;
+  --asd-blue: #0b57d0;
+  position: fixed !important;
+  inset: 0 !important;
+  z-index: 2147483647 !important;
+  display: flex !important;
+  flex-direction: column;
+  margin: 0;
+  background: var(--asd-bg);
+  color: var(--asd-ink);
+  font: 14px/1.4 "Google Sans", Roboto, "Segoe UI", system-ui, Arial, sans-serif;
+  color-scheme: light;
+  -webkit-font-smoothing: antialiased;
+  user-select: none;
+}
+
+/* ---- Icons ----------------------------------------------------------------- */
+#asd-root .asd-ic {
+  display: block;
+  width: 21px;
+  height: 21px;
+  fill: var(--asd-icon);
+  flex: none;
+}
+#asd-root .asd-ic-s {
+  width: 18px;
+  height: 18px;
+}
+
+/* ---- Header ------------------------------------------------------------- */
+#asd-root .asd-top {
+  display: block;
+  flex: none;
+  background: var(--asd-bg);
+}
+#asd-root .asd-head {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  padding: 12px 16px 2px 12px;
+}
+/* Document mark: Material Icons "description" in blue (not a product logo). */
+#asd-root .asd-docicon {
+  display: flex;
+  flex: none;
+  align-items: center;
+  justify-content: center;
+  width: 36px;
+  height: 44px;
+  margin: 0 2px 0 0;
+}
+#asd-root .asd-docicon .asd-ic {
+  width: 26px;
+  height: 36px;
+}
+#asd-root .asd-headmain {
+  display: block;
+  flex: 1 1 auto;
+  min-width: 0;
+}
+#asd-root .asd-titlerow {
+  display: flex;
+  align-items: center;
+  gap: 2px;
+  height: 24px;
+  transform: translateY(3px); /* title sits lower in its row than the menus suggest */
+}
+#asd-root .asd-doctitle {
+  display: block;
+  max-width: 50vw;
+  height: 26px;
+  margin: 0;
+  border: 0;
+  background: transparent;
+  font-family: inherit;
+  padding: 0 6px;
+  font-size: 18px;
+  line-height: 24px;
+  color: var(--asd-ink);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  border-radius: 4px;
+}
+#asd-root .asd-doctitle:hover {
+  outline: 1px solid #c7c7c7;
+}
+#asd-root .asd-doctitle:focus {
+  outline: 2px solid var(--asd-blue);
+  cursor: text;
+  user-select: text;
+  text-overflow: clip;
+}
+#asd-root .asd-saved {
+  font-size: 12px;
+  color: #5f6368;
+  padding-left: 4px;
+}
+#asd-root.asd-saving .asd-cloud {
+  display: none;
+}
+#asd-root .asd-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex: none;
+  min-width: 28px;
+  height: 28px;
+  padding: 0 4px;
+  border-radius: 4px;
+  color: var(--asd-icon);
+  cursor: default;
+}
+#asd-root .asd-btn:hover {
+  background: rgba(68, 71, 70, 0.08);
+}
+#asd-root .asd-menubar {
+  position: relative;
+  display: flex;
+  height: 26px;
+  align-items: center;
+}
+#asd-root .asd-menu {
+  display: inline-block;
+  padding: 2px 7px;
+  border-radius: 4px;
+  font-size: 14px;
+  line-height: 20px;
+  color: var(--asd-ink);
+  cursor: default;
+}
+#asd-root .asd-menu:hover {
+  background: rgba(68, 71, 70, 0.08);
+}
+#asd-root .asd-dropdown {
+  position: absolute;
+  top: 26px;
+  left: 0;
+  min-width: 240px;
+  padding: 6px 0;
+  background: #fff;
+  border-radius: 6px;
+  box-shadow: 0 2px 6px 2px rgba(60, 64, 67, 0.15), 0 1px 2px rgba(60, 64, 67, 0.3);
+  z-index: 2;
+}
+#asd-root .asd-item {
+  display: block;
+  padding: 6px 20px;
+  font-size: 14px;
+  cursor: default;
+}
+#asd-root .asd-item:hover {
+  background: #f1f3f4;
+}
+#asd-root .asd-headright {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex: none;
+}
+#asd-root .asd-round {
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+}
+#asd-root .asd-round .asd-ic {
+  width: 24px;
+  height: 24px;
+}
+#asd-root .asd-share {
+  display: flex;
+  height: 40px;
+  margin-left: 4px;
+  border-radius: 20px;
+  background: #c2e7ff;
+  color: #001d35;
+  overflow: hidden;
+}
+#asd-root .asd-share .asd-ic {
+  fill: #001d35;
+}
+#asd-root .asd-share-main {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 0 12px 0 14px;
+  font-size: 14px;
+  font-weight: 500;
+}
+#asd-root .asd-share-drop {
+  display: flex;
+  align-items: center;
+  padding: 0 6px;
+  border-left: 1px solid #f9fbfd;
+}
+/* Neutral sparkle where an editor's assistant button usually sits. */
+#asd-root .asd-sparkle {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 40px;
+  height: 40px;
+}
+#asd-root .asd-sparkle .asd-ic {
+  width: 24px;
+  height: 24px;
+  fill: #8e918f;
+}
+#asd-root .asd-avatar {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 32px;
+  height: 32px;
+  margin: 0 4px 0 8px;
+  border-radius: 50%;
+  background: #8e9aaf;
+}
+#asd-root .asd-avatar .asd-ic {
+  fill: #fff;
+  width: 22px;
+  height: 22px;
+}
+
+/* ---- Toolbar ------------------------------------------------------------- */
+#asd-root .asd-toolbar {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  height: 40px;
+  margin: 6px 16px 0;
+  padding: 0 8px;
+  background: var(--asd-bar);
+  border-radius: 24px;
+  overflow: hidden;
+  white-space: nowrap;
+}
+#asd-root .asd-dd {
+  gap: 2px;
+  padding: 0 2px 0 6px;
+  font-size: 14px;
+}
+/* Icon + arrow dropdowns (align, lists) are compact: the arrow hugs the icon. */
+#asd-root .asd-dd:not(.asd-zoom):not(.asd-style):not(.asd-font):not(.asd-mode) { gap: 0; padding: 0; }
+/* Font size - and + are narrower than the other buttons. */
+#asd-root .asd-btn[data-asd-cmd="size-dec"],
+#asd-root .asd-btn[data-asd-cmd="size-inc"] { min-width: 24px; padding: 0 2px; }
+#asd-root .asd-dd:not(.asd-zoom):not(.asd-style):not(.asd-font):not(.asd-mode) > .asd-ic-s { width: 16px; margin-left: -2px; }
+#asd-root .asd-searchpill {
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  gap: 6px;
+  height: 28px;
+  margin-right: 4px;
+  padding: 0 18px 0 8px;
+  border-radius: 14px;
+  background: #fff;
+  font-size: 14px;
+  color: var(--asd-icon);
+}
+#asd-root .asd-mode {
+  gap: 8px;
+  min-width: 150px;
+  padding: 0 8px 0 10px;
+  justify-content: flex-start;
+}
+#asd-root .asd-mode > .asd-ic:last-child { margin-left: auto; }
+#asd-root .asd-zoom { min-width: 72px; justify-content: space-between; }
+#asd-root .asd-style { min-width: 116px; justify-content: space-between; }
+#asd-root .asd-font { width: 90px; justify-content: space-between; overflow: hidden; }
+#asd-root .asd-font > span {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+#asd-root .asd-pm {
+  font-size: 18px;
+  line-height: 1;
+  color: var(--asd-icon);
+}
+#asd-root .asd-sizebox {
+  flex: none;
+  display: block;
+  width: 34px;
+  height: 26px;
+  margin: 0;
+  padding: 0;
+  border: 1px solid #747775;
+  border-radius: 4px;
+  background: transparent;
+  font: 14px/24px "Google Sans", Roboto, system-ui, Arial, sans-serif;
+  color: var(--asd-ink);
+  text-align: center;
+  outline: none;
+  user-select: text;
+}
+#asd-root .asd-sizebox:focus { border: 2px solid var(--asd-blue); }
+#asd-root .asd-b,
+#asd-root .asd-i,
+#asd-root .asd-u,
+#asd-root .asd-color {
+  font: 700 16px/1 Arial, sans-serif;
+  color: var(--asd-icon);
+}
+#asd-root .asd-i { font-style: italic; font-weight: 400; font-family: Georgia, serif; }
+#asd-root .asd-u { text-decoration: underline; font-weight: 400; }
+#asd-root .asd-color {
+  font-weight: 400;
+  padding-bottom: 2px;
+  border-bottom: 4px solid #000;
+}
+#asd-root .asd-sep {
+  display: inline-block;
+  flex: none;
+  width: 1px;
+  height: 20px;
+  margin: 0 2px;
+  background: var(--asd-line);
+}
+#asd-root .asd-spacer { flex: 1 1 auto; }
+
+/* ---- Rulers ---------------------------------------------------------------- */
+#asd-root .asd-ruler {
+  display: block;
+  height: 24px;
+  margin-top: 0;
+  border-bottom: 1px solid #c7c7c7;
+  overflow: hidden;
+}
+#asd-root .asd-ruler-in {
+  position: relative;
+  display: block;
+  width: 816px;
+  height: 100%;
+  margin: 0; /* margin-left is set by content.js to sit over the page */
+  background:
+    repeating-linear-gradient(to right, #80868b 0 1px, transparent 1px 96px) 0 100% / 100% 9px no-repeat,
+    repeating-linear-gradient(to right, #80868b 0 1px, transparent 1px 48px) 0 100% / 100% 6px no-repeat,
+    repeating-linear-gradient(to right, #80868b 0 1px, transparent 1px 12px) 0 100% / 100% 3px no-repeat;
+}
+#asd-root .asd-rnum {
+  position: absolute;
+  top: 7px;
+  transform: translateX(-50%);
+  font: 10px/1 Arial, sans-serif;
+  color: #3c4043;
+}
+#asd-root .asd-rnum:first-child { transform: translateX(-2px); }
+#asd-root .asd-rmark {
+  position: absolute;
+  bottom: 2px;
+  width: 0;
+  height: 0;
+  border-left: 6px solid transparent;
+  border-right: 6px solid transparent;
+  border-top: 8px solid var(--asd-blue);
+  transform: translateX(-6px);
+}
+#asd-root .asd-rmark-l { left: 96px; }
+#asd-root .asd-rmark-l::before {
+  content: "";
+  position: absolute;
+  left: -6px;
+  top: -12px;
+  width: 12px;
+  height: 3px;
+  background: var(--asd-blue);
+}
+#asd-root .asd-rmark-r { left: 720px; }
+
+#asd-root .asd-notice {
+  display: block;
+  flex: none;
+  padding: 6px 16px;
+  background: #fef7e0;
+  border-bottom: 1px solid #f2d27a;
+  color: #5f4b00;
+  font-size: 13px;
+}
+
+/* ---- Body: vertical ruler + scrolling page --------------------------------- */
+#asd-root .asd-body {
+  position: relative;
+  display: flex;
+  flex: 1 1 auto;
+  min-height: 0;
+}
+#asd-root .asd-vruler {
+  position: relative;
+  display: block;
+  flex: none;
+  width: 18px;
+  border-right: 1px solid #c7c7c7;
+  overflow: hidden;
+}
+#asd-root .asd-vruler-in {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  display: block;
+  will-change: transform;
+  background:
+    repeating-linear-gradient(to bottom, #80868b 0 1px, transparent 1px 12px) 100% 0 / 3px 100% no-repeat;
+}
+#asd-root .asd-vnum {
+  position: absolute;
+  left: 1px;
+  display: block;
+  font: 10px/1 Arial, sans-serif;
+  color: #3c4043;
+  transform: translateY(-50%) rotate(-90deg);
+}
+#asd-root .asd-scroll {
+  position: relative;
+  display: block;
+  flex: 1 1 auto;
+  overflow-y: auto;
+  padding: 16px 16px 64px;
+  user-select: text;
+  scrollbar-width: none;
+  overflow-x: clip; /* never scroll sideways (focusing a comment box would) */
+}
+#asd-root .asd-outline {
+  position: absolute;
+  top: 18px;
+  left: 18px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  background: var(--asd-bar);
+}
+#asd-root .asd-page {
+  position: relative;
+  display: block;
+  max-width: 816px; /* 8.5in at 96dpi */
+  min-height: 1056px; /* 11in */
+  margin: 0 auto;
+  padding: 96px 96px 96px; /* 1in margins */
+  background: transparent;
+  font-family: Arial, "Liberation Sans", Helvetica, sans-serif;
+  font-size: 11pt;
+  line-height: 1.15;
+  color: #000;
+  cursor: text;
+}
+/* Like a real editor, the toolbar sheds less-used buttons on narrower windows. */
+/* Tools that don't fit move into the "⋮" row (fitToolbar in content.js). */
+@media (max-width: 1400px) {
+  #asd-root .asd-pilltext { display: none; }
+  #asd-root .asd-searchpill { padding: 0 6px; background: transparent; }
+}
+@media (max-width: 760px) {
+  #asd-root .asd-mode > span:not(.asd-modeicon) { display: none; }
+  #asd-root .asd-mode { min-width: 0; }
+}
+#asd-root .asd-top { position: relative; }
+#asd-root .asd-overbar {
+  position: absolute;
+  right: 16px;
+  z-index: 15;
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  height: 40px;
+  padding: 0 8px;
+  background: var(--asd-bar);
+  border-radius: 24px;
+  box-shadow: 0 1px 3px rgba(60, 64, 67, 0.3), 0 4px 8px 3px rgba(60, 64, 67, 0.15);
+  white-space: nowrap;
+}
+@media (max-width: 1100px) {
+  #asd-root .asd-outline { display: none; }
+}
+@media (max-width: 900px) {
+  #asd-root .asd-headright .asd-round,
+  #asd-root .asd-titlerow .asd-btn { display: none; }
+}
+@media (max-width: 720px) {
+  #asd-root .asd-page { padding: 40px 24px 80px; }
+  #asd-root .asd-ruler,
+  #asd-root .asd-vruler,
+  #asd-root .asd-share { display: none; }
+}
+
+/* Side-panel tab: half circle attached to the right edge. */
+#asd-root .asd-sidetab {
+  position: absolute;
+  right: 0;
+  bottom: 20px;
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
+  width: 28px;
+  height: 56px;
+  padding-left: 6px;
+  border-radius: 28px 0 0 28px;
+  background: #fff;
+  box-shadow: 0 1px 3px rgba(60, 64, 67, 0.3), 0 4px 8px 3px rgba(60, 64, 67, 0.15);
+  z-index: 3;
+}
+#asd-root .asd-sidetab .asd-ic { width: 20px; height: 20px; }
+
+/* ---- Document content ----------------------------------------------------- */
+#asd-root .asd-content { position: relative; z-index: 1; display: block; }
+/* Sheets are drawn behind the text; content.js adds one per page. */
+#asd-root .asd-sheets {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 0;
+  display: block;
+  pointer-events: none;
+}
+#asd-root .asd-sheet {
+  display: block;
+  height: 1056px;
+  margin: 0 0 12px;
+  background: #fff;
+  border: 1px solid #dadce0;
+}
+#asd-root .asd-block { display: block; margin: 0 0 1em; }
+#asd-root .asd-content p { margin: 0 0 0.6em; }
+#asd-root .asd-prompt-bold p { font-weight: 700; }
+#asd-root .asd-content h1 { font-size: 20pt; font-weight: 400; margin: 20pt 0 6pt; }
+#asd-root .asd-content h2 { font-size: 16pt; font-weight: 400; margin: 18pt 0 6pt; }
+#asd-root .asd-content h3 { font-size: 14pt; font-weight: 400; color: #434343; margin: 16pt 0 4pt; }
+#asd-root .asd-content h4,
+#asd-root .asd-content h5,
+#asd-root .asd-content h6 { font-size: 12pt; font-weight: 400; color: #666; margin: 14pt 0 4pt; }
+#asd-root .asd-content > .asd-block > :first-child,
+#asd-root .asd-content > .asd-block > div > :first-child { margin-top: 0; }
+#asd-root .asd-content ul,
+#asd-root .asd-content ol { margin: 0 0 0.6em; padding-left: 48px; } /* 0.5in per level */
+#asd-root .asd-content li { margin: 0; }
+#asd-root .asd-content li > p { margin: 0; }
+#asd-root .asd-content blockquote { margin: 0 0 0.6em 36px; padding: 0; }
+#asd-root .asd-content a { color: #1155cc; text-decoration: underline; }
+#asd-root .asd-content strong,
+#asd-root .asd-content b { font-weight: 700; }
+#asd-root .asd-content code { font-family: "Courier New", Courier, monospace; font-size: 0.95em; }
+#asd-root .asd-content pre {
+  display: block;
+  margin: 0 0 0.6em;
+  padding: 0;
+  background: none;
+  white-space: pre-wrap;
+  word-break: break-word;
+  line-height: 1.4; /* code reads cramped at the body's 1.15 */
+}
+#asd-root .asd-content table { border-collapse: collapse; margin: 0 0 0.6em; }
+#asd-root .asd-content th,
+#asd-root .asd-content td { border: 1px solid #000; padding: 5px 7px; vertical-align: top; text-align: left; }
+#asd-root .asd-content th { font-weight: 700; }
+#asd-root .asd-content hr { border: 0; border-top: 1px solid #000; margin: 10pt 0; }
+#asd-root .asd-content math { font-size: 1.05em; }
+
+#asd-root .asd-editor {
+  position: relative;
+  z-index: 1;
+  display: block;
+  width: 100%;
+  min-height: 1.15em;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  outline: none;
+  resize: none;
+  overflow: hidden;
+  background: transparent;
+  font: inherit;
+  line-height: inherit;
+  color: #000;
+  caret-color: #000;
+}
+
+/* ---- Panic: an empty document, nothing else ------------------------------- */
+#asd-root.asd-panic .asd-content,
+#asd-root.asd-panic .asd-editor,
+#asd-root.asd-panic .asd-notice,
+#asd-root.asd-panic .asd-dropdown {
+  display: none !important;
+}
+
+#asd-root .asd-scroll::-webkit-scrollbar { display: none; }
+
+/* ---- Editable document ---------------------------------------------------- */
+#asd-root .asd-content[contenteditable="true"] { outline: none; cursor: text; caret-color: #000; }
+#asd-root .asd-content ::selection,
+#asd-root .asd-editor::selection { background: #c3d7f7; }
+
+/* ---- Toolbar states -------------------------------------------------------- */
+#asd-root .asd-btn.asd-on,
+#asd-root .asd-btn.asd-open,
+#asd-root .asd-menu.asd-open,
+#asd-root .asd-searchpill.asd-open { background: #d3e3fd; }
+#asd-root .asd-titlerow .asd-btn.asd-on .asd-ic { fill: #f4b400; }
+#asd-root .asd-colorbtn { position: relative; flex-direction: column; justify-content: center; gap: 0; }
+#asd-root .asd-colorbtn .asd-ic { width: 20px; height: 20px; margin-top: -3px; }
+#asd-root .asd-colorbar {
+  display: block;
+  width: 18px;
+  height: 4px;
+  margin-top: -3px;
+  background: #000;
+}
+#asd-root .asd-modeicon { display: inline-flex; }
+#asd-root .asd-ell { max-width: 74px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+
+/* Compact: toolbar ^ hides the title + menu rows, like "hide the menus". */
+#asd-root.asd-compact .asd-head { display: none; }
+#asd-root.asd-compact .asd-toolbar { margin-top: 8px; }
+#asd-root.asd-noruler .asd-ruler,
+#asd-root.asd-noruler .asd-vruler { display: none; }
+
+/* ---- Avatar photo --------------------------------------------------------- */
+#asd-root .asd-avatar { cursor: default; overflow: hidden; }
+#asd-root .asd-avatar canvas { display: block; width: 100%; height: 100%; }
+#asd-root .asd-avatar.asd-has-photo { background: transparent; }
+
+/* ---- Menus ------------------------------------------------------------------ */
+#asd-root .asd-pop {
+  position: absolute;
+  z-index: 20;
+  display: block;
+  min-width: 200px;
+  max-height: 70vh;
+  overflow-y: auto;
+  padding: 6px 0;
+  background: #fff;
+  border-radius: 4px;
+  box-shadow: 0 2px 6px 2px rgba(60, 64, 67, 0.15), 0 1px 2px rgba(60, 64, 67, 0.3);
+  font-size: 14px;
+  color: #1f1f1f;
+}
+#asd-root .asd-pop-item {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 32px;
+  padding: 0 20px 0 8px;
+  white-space: nowrap;
+  cursor: default;
+}
+#asd-root .asd-pop-item:hover { background: #f1f3f4; }
+#asd-root .asd-pop-item.asd-disabled { color: #a8abae; }
+#asd-root .asd-pop-item.asd-disabled:hover { background: transparent; }
+#asd-root .asd-pop-check { display: inline-flex; width: 20px; }
+#asd-root .asd-pop-icon { width: 18px; height: 18px; }
+#asd-root .asd-pop-label { flex: 1 1 auto; }
+#asd-root .asd-pop-hint { color: #5f6368; font-size: 12px; padding-left: 24px; }
+#asd-root .asd-pop-arrow { color: #5f6368; font-size: 11px; padding-left: 16px; }
+#asd-root .asd-pop-sep { display: block; height: 1px; margin: 8px 0; background: #dadce0; }
+#asd-root .asd-pop-input { display: block; padding: 4px 12px 8px; }
+#asd-root .asd-pop-input input {
+  display: block;
+  width: 260px;
+  height: 32px;
+  padding: 0 10px;
+  border: 1px solid #c4c7c5;
+  border-radius: 4px;
+  font: 14px Arial, sans-serif;
+  color: #1f1f1f;
+  outline: none;
+  user-select: text;
+}
+#asd-root .asd-pop-input input:focus { border: 2px solid var(--asd-blue); padding: 0 9px; }
+
+/* ---- Dialogs ----------------------------------------------------------------- */
+#asd-root .asd-veil {
+  position: absolute;
+  inset: 0;
+  z-index: 30;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: rgba(255, 255, 255, 0.6);
+}
+#asd-root .asd-dialog {
+  display: block;
+  min-width: 340px;
+  padding: 24px 24px 16px;
+  background: #fff;
+  border-radius: 8px;
+  box-shadow: 0 4px 8px 3px rgba(60, 64, 67, 0.15), 0 1px 3px rgba(60, 64, 67, 0.3);
+}
+#asd-root .asd-dialog-title { display: block; font-size: 22px; margin-bottom: 16px; color: #1f1f1f; }
+#asd-root .asd-dialog-row {
+  display: flex;
+  justify-content: space-between;
+  gap: 32px;
+  padding: 6px 0;
+  font-size: 14px;
+  border-bottom: 1px solid #f1f3f4;
+}
+#asd-root .asd-kbd { font-family: ui-monospace, Menlo, monospace; font-size: 13px; color: #444746; }
+#asd-root .asd-dialog-actions { display: flex; justify-content: flex-end; margin-top: 16px; }
+#asd-root .asd-dialog-ok {
+  display: inline-block;
+  padding: 8px 24px;
+  border-radius: 18px;
+  background: var(--asd-blue);
+  color: #fff;
+  font-size: 14px;
+  font-weight: 500;
+  cursor: default;
+}
+
+/* ---- Scrollbar + page bubble ------------------------------------------------- */
+#asd-root .asd-vscroll {
+  position: absolute;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 2;
+  display: block;
+  width: 14px;
+  background: #f9fbfd;
+  border-left: 1px solid #e3e3e3;
+}
+#asd-root .asd-vthumb {
+  position: absolute;
+  top: 0;
+  left: 3px;
+  right: 3px;
+  display: block;
+  border-radius: 4px;
+  background: #c1c4c7;
+}
+#asd-root .asd-vthumb:hover { background: #9aa0a6; }
+#asd-root .asd-pagebubble {
+  position: absolute;
+  right: 22px;
+  z-index: 4;
+  display: block;
+  padding: 4px 10px;
+  border-radius: 4px;
+  background: #3c4043;
+  color: #fff;
+  font-size: 12px;
+  line-height: 20px;
+  pointer-events: none;
+}
+#asd-root .asd-sidetab { right: 14px; }
+
+/* ---- Outline panel ----------------------------------------------------------- */
+#asd-root .asd-outlinepanel {
+  position: absolute;
+  top: 70px;
+  left: 30px;
+  z-index: 2;
+  display: block;
+  width: 220px;
+  max-height: calc(100% - 100px);
+  overflow-y: auto;
+  font-size: 14px;
+  color: #1f1f1f;
+}
+#asd-root .asd-ol-title { display: block; font-size: 14px; font-weight: 500; margin: 0 0 10px; color: #444746; }
+#asd-root .asd-ol-item {
+  display: block;
+  padding: 4px 8px;
+  border-radius: 4px;
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+  cursor: default;
+}
+#asd-root .asd-ol-item:hover { background: #e8eaed; }
+#asd-root .asd-ol-h2 { padding-left: 20px; }
+#asd-root .asd-ol-h3 { padding-left: 32px; }
+#asd-root .asd-ol-empty { display: block; color: #5f6368; font-size: 13px; line-height: 1.4; }
+#asd-root.asd-outline-open .asd-outline { background: #d3e3fd; }
+
+/* ---- Print: only the document -------------------------------------------------- */
+@media print {
+  html[data-asd-on] > body { display: none !important; }
+  html[data-asd-on] { overflow: visible !important; background: #fff !important; }
+  #asd-root { position: static !important; display: block !important; background: #fff !important; }
+  #asd-root .asd-top, #asd-root .asd-notice, #asd-root .asd-vruler, #asd-root .asd-outline,
+  #asd-root .asd-outlinepanel, #asd-root .asd-vscroll, #asd-root .asd-pagebubble, #asd-root .asd-sidetab,
+  #asd-root .asd-sheets, #asd-root .asd-editor, #asd-root .asd-pop, #asd-root .asd-veil { display: none !important; }
+  #asd-root .asd-body, #asd-root .asd-scroll { display: block !important; overflow: visible !important; padding: 0 !important; }
+  #asd-root .asd-page { zoom: 1 !important; padding: 0 !important; min-height: 0 !important; max-width: none !important; }
+  #asd-root [data-asd-push] { margin-top: 0 !important; }
+}
+
+/* ---- Tooltip ---------------------------------------------------------------- */
+#asd-root .asd-tip {
+  position: absolute;
+  z-index: 40;
+  display: block;
+  max-width: 260px;
+  padding: 4px 8px;
+  border-radius: 4px;
+  background: #3c4043;
+  color: #fff;
+  font-size: 12px;
+  line-height: 16px;
+  white-space: nowrap;
+  pointer-events: none;
+}
+
+/* ---- Color swatches ------------------------------------------------------------- */
+#asd-root .asd-pop-swatches {
+  display: grid;
+  grid-template-columns: repeat(10, 18px);
+  gap: 4px;
+  padding: 8px 12px;
+}
+#asd-root .asd-swatch {
+  display: block;
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  box-shadow: inset 0 0 0 1px rgba(0, 0, 0, 0.12);
+  cursor: default;
+}
+#asd-root .asd-swatch:hover { box-shadow: 0 0 0 2px #fff, 0 0 0 3px #747775; }
+
+/* ---- Attachment chips (files going to the AI) ------------------------------------ */
+#asd-root .asd-chips { position: relative; z-index: 1; display: flex; flex-wrap: wrap; gap: 6px; margin: 4px 0 6px; }
+#asd-root .asd-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  height: 24px;
+  padding: 0 10px 0 6px;
+  border-radius: 12px;
+  background: #e9eef6;
+  font: 13px/1 Arial, sans-serif;
+  color: #1f1f1f;
+}
+#asd-root .asd-chip .asd-ic { width: 16px; height: 16px; }
+
+/* ---- Pictures in the document ------------------------------------------------------ */
+#asd-root .asd-content canvas.asd-img { display: inline-block; max-width: 100%; height: auto; vertical-align: bottom; }
+
+/* ---- Comments --------------------------------------------------------------------- */
+#asd-root .asd-content .asd-cmt { background: #fde293; }
+#asd-root .asd-comments {
+  position: absolute;
+  top: 0;
+  left: calc(100% + 24px);
+  z-index: 2;
+  display: block;
+  width: 256px;
+  font: 14px/1.4 "Google Sans", Roboto, system-ui, Arial, sans-serif;
+  color: #1f1f1f;
+  zoom: 1;
+}
+#asd-root .asd-cmt-card {
+  position: absolute;
+  left: 0;
+  right: 0;
+  display: block;
+  padding: 12px;
+  border-radius: 8px;
+  background: #fff;
+  box-shadow: 0 1px 3px rgba(60, 64, 67, 0.3), 0 4px 8px 3px rgba(60, 64, 67, 0.15);
+  cursor: default;
+}
+#asd-root .asd-cmt-head { display: flex; align-items: center; gap: 8px; margin-bottom: 8px; }
+#asd-root .asd-cmt-avatar {
+  display: flex;
+  flex: none;
+  align-items: center;
+  justify-content: center;
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  overflow: hidden;
+  background: #8e9aaf;
+}
+#asd-root .asd-cmt-avatar .asd-ic { fill: #fff; width: 22px; height: 22px; }
+#asd-root .asd-cmt-avatar canvas { display: block; width: 100%; height: 100%; }
+#asd-root .asd-cmt-who { display: flex; flex-direction: column; flex: 1 1 auto; }
+#asd-root .asd-cmt-name { font-weight: 500; font-size: 14px; }
+#asd-root .asd-cmt-time { font-size: 12px; color: #5f6368; }
+#asd-root .asd-cmt-resolve { margin-left: auto; }
+#asd-root .asd-cmt-text { display: block; white-space: pre-wrap; font-size: 14px; }
+#asd-root .asd-cmt-input {
+  display: block;
+  width: 100%;
+  padding: 8px 10px;
+  border: 1px solid #747775;
+  border-radius: 4px;
+  font: 14px Arial, sans-serif;
+  resize: none;
+  outline: none;
+  user-select: text;
+}
+#asd-root .asd-cmt-input:focus { border: 2px solid var(--asd-blue); padding: 7px 9px; }
+#asd-root .asd-cmt-actions { display: flex; justify-content: flex-end; gap: 8px; margin-top: 10px; }
+#asd-root .asd-cmt-cancel,
+#asd-root .asd-cmt-post {
+  display: inline-block;
+  padding: 7px 16px;
+  border-radius: 18px;
+  font-size: 14px;
+  font-weight: 500;
+  cursor: default;
+}
+#asd-root .asd-cmt-cancel { color: var(--asd-blue); }
+#asd-root .asd-cmt-post { background: var(--asd-blue); color: #fff; }
+
+/* ---- Open dialog --------------------------------------------------------------- */
+#asd-root .asd-dialog.asd-open { width: 560px; }
+#asd-root .asd-open-list { display: block; max-height: 50vh; overflow-y: auto; border-top: 1px solid #e3e3e3; }
+#asd-root .asd-open-row {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  height: 44px;
+  padding: 0 8px;
+  border-bottom: 1px solid #f1f3f4;
+  font-size: 14px;
+  cursor: default;
+}
+#asd-root .asd-open-row:hover { background: #f1f3f4; }
+#asd-root .asd-open-row.asd-current .asd-open-title { font-weight: 500; }
+#asd-root .asd-open-ic { width: 16px; height: 22px; flex: none; }
+#asd-root .asd-open-title { overflow: hidden; white-space: nowrap; text-overflow: ellipsis; }
+
+/* ---- Toast ----------------------------------------------------------------------- */
+#asd-root .asd-toast {
+  position: absolute;
+  left: 24px;
+  bottom: 24px;
+  z-index: 40;
+  display: block;
+  padding: 14px 16px;
+  border-radius: 4px;
+  background: #313235;
+  color: #f2f2f2;
+  font-size: 14px;
+  box-shadow: 0 3px 5px -1px rgba(0, 0, 0, 0.2), 0 6px 10px rgba(0, 0, 0, 0.14);
+}
+@media print {
+  #asd-root .asd-comments, #asd-root .asd-chips, #asd-root .asd-toast { display: none !important; }
+  #asd-root .asd-content .asd-cmt { background: none !important; }
+}
+
+/* With comments, the page moves left to make room for the cards, like an editor. */
+#asd-root.asd-has-comments .asd-scroll { padding-right: 300px; }
+@media (max-width: 1150px) {
+  #asd-root.asd-has-comments .asd-scroll { padding-right: 16px; }
+  #asd-root .asd-comments { left: auto; right: 8px; }
+}
+
+/* ---- Dark theme (manual, or automatic with Dark Reader) ------------------------- */
+#asd-root.asd-dark {
+  --asd-bg: #1e2022;
+  --asd-bar: #282b2e;
+  --asd-ink: #e3e3e3;
+  --asd-icon: #c4c7c5;
+  --asd-line: #4a4f52;
+  --asd-blue: #7cacf8;
+  background: var(--asd-bg);
+  color: var(--asd-ink);
+  color-scheme: dark;
+}
+#asd-root.asd-dark .asd-top,
+#asd-root.asd-dark .asd-vscroll { background: var(--asd-bg); }
+#asd-root.asd-dark .asd-doctitle,
+#asd-root.asd-dark .asd-menu,
+#asd-root.asd-dark .asd-pop,
+#asd-root.asd-dark .asd-dialog-title,
+#asd-root.asd-dark .asd-ol-title,
+#asd-root.asd-dark .asd-outlinepanel,
+#asd-root.asd-dark .asd-comments { color: var(--asd-ink); }
+#asd-root.asd-dark .asd-btn:hover,
+#asd-root.asd-dark .asd-menu:hover,
+#asd-root.asd-dark .asd-ol-item:hover { background: rgba(227, 227, 227, 0.08); }
+#asd-root.asd-dark .asd-btn.asd-on,
+#asd-root.asd-dark .asd-btn.asd-open,
+#asd-root.asd-dark .asd-menu.asd-open,
+#asd-root.asd-dark.asd-outline-open .asd-outline { background: #394457; }
+#asd-root.asd-dark .asd-ruler { border-bottom-color: var(--asd-line); }
+#asd-root.asd-dark .asd-ruler-in,
+#asd-root.asd-dark .asd-vruler-in {
+  background:
+    repeating-linear-gradient(to right, #8e918f 0 1px, transparent 1px 96px) 0 100% / 100% 9px no-repeat,
+    repeating-linear-gradient(to right, #8e918f 0 1px, transparent 1px 48px) 0 100% / 100% 6px no-repeat,
+    repeating-linear-gradient(to right, #8e918f 0 1px, transparent 1px 12px) 0 100% / 100% 3px no-repeat;
+}
+#asd-root.asd-dark .asd-vruler-in {
+  background: repeating-linear-gradient(to bottom, #8e918f 0 1px, transparent 1px 12px) 100% 0 / 3px 100% no-repeat;
+}
+#asd-root.asd-dark .asd-vruler { border-right-color: var(--asd-line); }
+#asd-root.asd-dark .asd-rnum,
+#asd-root.asd-dark .asd-vnum { color: #c4c7c5; }
+#asd-root.asd-dark .asd-sheet { background: #131314; border-color: #3c4043; }
+#asd-root.asd-dark .asd-page,
+#asd-root.asd-dark .asd-editor { color: #e3e3e3; caret-color: #e3e3e3; }
+#asd-root.asd-dark .asd-content[contenteditable="true"] { caret-color: #e3e3e3; }
+#asd-root.asd-dark .asd-content h3 { color: #c4c7c5; }
+#asd-root.asd-dark .asd-content h4,
+#asd-root.asd-dark .asd-content h5,
+#asd-root.asd-dark .asd-content h6 { color: #a8abae; }
+#asd-root.asd-dark .asd-content a { color: #8ab4f8; }
+#asd-root.asd-dark .asd-content th,
+#asd-root.asd-dark .asd-content td { border-color: #8e918f; }
+#asd-root.asd-dark .asd-content hr { border-top-color: #5f6368; }
+#asd-root.asd-dark .asd-content .asd-cmt { background: #5b4a14; }
+#asd-root.asd-dark .asd-content ::selection,
+#asd-root.asd-dark .asd-editor::selection { background: #2f4a70; }
+#asd-root.asd-dark .asd-colorbar { background: #e3e3e3; }
+#asd-root.asd-dark .asd-sizebox { border-color: #8e918f; }
+#asd-root.asd-dark .asd-share { background: #004a77; color: #c2e7ff; }
+#asd-root.asd-dark .asd-share .asd-ic { fill: #c2e7ff; }
+#asd-root.asd-dark .asd-share-drop { border-left-color: var(--asd-bg); }
+#asd-root.asd-dark .asd-sparkle .asd-ic { fill: #8e918f; }
+#asd-root.asd-dark .asd-avatar { background: #5f6368; }
+#asd-root.asd-dark .asd-pop,
+#asd-root.asd-dark .asd-dialog,
+#asd-root.asd-dark .asd-cmt-card,
+#asd-root.asd-dark .asd-sidetab { background: #2d2f31; box-shadow: 0 2px 6px 2px rgba(0, 0, 0, 0.4); }
+#asd-root.asd-dark .asd-pop-item:hover,
+#asd-root.asd-dark .asd-open-row:hover { background: rgba(227, 227, 227, 0.08); }
+#asd-root.asd-dark .asd-pop-sep { background: #4a4f52; }
+#asd-root.asd-dark .asd-pop-hint,
+#asd-root.asd-dark .asd-pop-arrow,
+#asd-root.asd-dark .asd-cmt-time,
+#asd-root.asd-dark .asd-saved,
+#asd-root.asd-dark .asd-ol-empty { color: #a8abae; }
+#asd-root.asd-dark .asd-pop-input input,
+#asd-root.asd-dark .asd-cmt-input { background: #1e2022; color: #e3e3e3; border-color: #8e918f; }
+#asd-root.asd-dark .asd-dialog-row,
+#asd-root.asd-dark .asd-open-row { border-bottom-color: #3c4043; }
+#asd-root.asd-dark .asd-open-list { border-top-color: #3c4043; }
+#asd-root.asd-dark .asd-veil { background: rgba(0, 0, 0, 0.5); }
+#asd-root.asd-dark .asd-vscroll { border-left-color: #3c4043; }
+#asd-root.asd-dark .asd-vthumb { background: #5f6368; }
+#asd-root.asd-dark .asd-chip { background: #394457; color: #e3e3e3; }
+#asd-root.asd-dark .asd-notice { background: #4a3c00; border-bottom-color: #6b5800; color: #fde293; }
+
+/* Selected picture (click), removable with Delete/Backspace. */
+#asd-root .asd-content canvas.asd-img { cursor: default; }
+#asd-root .asd-content canvas.asd-img.asd-img-sel { outline: 2px solid var(--asd-blue); outline-offset: 1px; }
+#asd-root .asd-chip-x { display: inline-flex; margin-left: 2px; border-radius: 50%; cursor: default; }
+#asd-root .asd-chip-x:hover { background: rgba(68, 71, 70, 0.12); }
+#asd-root .asd-chip-x .asd-ic { width: 14px; height: 14px; }
+
+/* ---- Lists: 1. a. i. like an editor ---------------------------------------------- */
+#asd-root .asd-content ol ol { list-style-type: lower-alpha; }
+#asd-root .asd-content ol ol ol { list-style-type: lower-roman; }
+#asd-root .asd-content ul ul { list-style-type: circle; }
+#asd-root .asd-content ul ul ul { list-style-type: square; }
+#asd-root .asd-content td { min-width: 40px; height: 1.6em; }
+#asd-root .asd-content .asd-pb { display: block; height: 0; margin: 0; }
+
+/* ---- Document tabs sidebar ---------------------------------------------------------- */
+#asd-root .asd-outlinepanel { top: 12px; left: 18px; width: 240px; }
+#asd-root .asd-ol-head { display: flex; align-items: center; gap: 4px; margin-bottom: 8px; }
+#asd-root .asd-ol-head .asd-round { width: 32px; height: 32px; }
+#asd-root .asd-ol-head .asd-ic { width: 20px; height: 20px; }
+#asd-root .asd-ol-head .asd-ol-title { flex: 1 1 auto; margin: 0; font-size: 14px; font-weight: 500; color: #1f1f1f; }
+#asd-root .asd-ol-tab {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  height: 32px;
+  padding: 0 12px;
+  border-radius: 16px;
+  background: #d3e3fd;
+  color: #041e49;
+  font-size: 14px;
+  font-weight: 500;
+}
+#asd-root .asd-ol-tab .asd-ic { fill: #041e49; }
+#asd-root .asd-ol-items { display: block; margin: 8px 0 0 20px; }
+#asd-root.asd-outline-open .asd-outline { display: none; }
+#asd-root.asd-dark .asd-ol-head .asd-ol-title { color: var(--asd-ink); }
+#asd-root.asd-dark .asd-ol-tab { background: #394457; color: #d3e3fd; }
+#asd-root.asd-dark .asd-ol-tab .asd-ic { fill: #d3e3fd; }
+
+/* With the Document tabs sidebar open, the page moves right to make room. */
+#asd-root.asd-outline-open .asd-scroll { padding-left: 276px; }
+
+/* ---- "/" commands: highlighted command and its menu ------------------------ */
+#asd-root .asd-hl {
+  position: absolute;
+  z-index: 0;
+  margin: 0;
+  white-space: pre-wrap;
+  overflow-wrap: break-word;
+  color: transparent;
+  pointer-events: none;
+}
+#asd-root .asd-hl mark {
+  color: transparent;
+  background: #d3e3fd;
+  border-radius: 3px;
+  box-shadow: 0 0 0 2px #d3e3fd;
+}
+#asd-root .asd-slash { min-width: 240px; max-height: 320px; }
+#asd-root .asd-slash .asd-pop-item { padding-left: 12px; }
+#asd-root .asd-slash .asd-pop-item.asd-active { background: #e8eaed; }
+#asd-root .asd-slash-head { padding: 4px 12px 6px; font-size: 11px; font-weight: 500; letter-spacing: .3px; color: #5f6368; text-transform: uppercase; }
+#asd-root.asd-dark .asd-hl mark { background: #3b4a63; box-shadow: 0 0 0 2px #3b4a63; }
+#asd-root.asd-dark .asd-slash .asd-pop-item.asd-active { background: #3c4043; }
+#asd-root.asd-dark .asd-slash-head { color: #9aa0a6; }
+#asd-root.asd-panic .asd-hl { display: none !important; }
+@media print { #asd-root .asd-hl { display: none !important; } }
+#asd-root .asd-pop-badge { margin-left: 16px; padding: 1px 8px; border-radius: 10px; background: #0b57d0; color: #fff; font-size: 12px; font-weight: 500; line-height: 18px; }
+#asd-root .asd-pop-item.asd-disabled .asd-pop-badge { opacity: .7; }
+
+/* ---- Browser-zoom compensation for the chrome (set from JS) ---------------- */
+#asd-root .asd-top, #asd-root .asd-pop, #asd-root .asd-tip, #asd-root .asd-dialog,
+#asd-root .asd-toast, #asd-root .asd-outline, #asd-root .asd-outlinepanel {
+  zoom: var(--asd-cz, 1);
+}
+
+/* ---- Menus: measured against the editor's right-click menu ------------------
+   Text 13px at 87.5% width: the system font is wider than the editor's, and
+   this gives "Paste without formatting" 141px vs the editor's 137px.
+   Icon 13px from the edge, text at 39px, hint 16px from the right. */
+#asd-root .asd-pop { font-size: 13px; font-stretch: 87.5%; }
+#asd-root .asd-pop-nocheck .asd-pop-item { padding-left: 13px; }
+#asd-root .asd-pop-item { padding-right: 16px; }
+#asd-root .asd-pop-hint { padding-left: 64px; }
+#asd-root .asd-pop-badge { margin-left: 24px; padding: 0 5px; border-radius: 8px; font-size: 12px; line-height: 16px; font-stretch: 100%; }
+#asd-root .asd-pop-arrow { font-size: 9px; font-stretch: 100%; color: #444746; }
+#asd-root.asd-dark .asd-pop-arrow { color: #c4c7c5; }

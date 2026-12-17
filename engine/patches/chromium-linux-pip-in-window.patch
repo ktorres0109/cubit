@@ -1,0 +1,49 @@
+--- a/chrome/browser/ui/views/overlay/video_overlay_window_views.cc
++++ b/chrome/browser/ui/views/overlay/video_overlay_window_views.cc
+@@ -441,8 +441,14 @@
+ }
+ 
+ // static
++std::unique_ptr<content::VideoOverlayWindow> (*g_ardia_linux_video_overlay)(
++    content::VideoPictureInPictureWindowController* controller) = nullptr;
++
+ std::unique_ptr<content::VideoOverlayWindow> CreateVideoOverlayWindow(
+     content::VideoPictureInPictureWindowController* controller) {
++  if (g_ardia_linux_video_overlay) {
++    return g_ardia_linux_video_overlay(controller);
++  }
+   return VideoOverlayWindowViews::Create(controller);
+ }
+ 
+--- a/chrome/browser/picture_in_picture/auto_picture_in_picture_tab_helper.cc
++++ b/chrome/browser/picture_in_picture/auto_picture_in_picture_tab_helper.cc
+@@ -52,6 +52,8 @@
+ bool g_ardia_auto_picture_in_picture_off = false;
+ extern int (*g_ardia_linux_tab_shown)(content::WebContents*);
+ void (*g_ardia_linux_auto_pip_requested)(content::WebContents*) = nullptr;
++bool (*g_ardia_linux_auto_pip_allowed)(content::WebContents*) = nullptr;
++bool (*g_ardia_linux_keeps_picture_in_picture)(content::WebContents*) = nullptr;
+ 
+ using OcclusionState =
+     AutoPictureInPictureWindowOcclusionHelperBase::OcclusionState;
+@@ -639,6 +641,10 @@
+     MaybeReportAutoPictureInPictureInfoChanged();
+     return;
+   }
++  if (g_ardia_linux_auto_pip_allowed &&
++      !g_ardia_linux_auto_pip_allowed(web_contents())) {
++    return;
++  }
+   auto_picture_in_picture_activation_time_ =
+       clock_->NowTicks() + blink::kActivationLifespan;
+   auto_pip_trigger_reason_ = GetAutoPipReason();
+@@ -701,5 +707,9 @@
+   }
+   is_in_auto_picture_in_picture_ = false;
+ 
++  if (g_ardia_linux_keeps_picture_in_picture &&
++      g_ardia_linux_keeps_picture_in_picture(web_contents())) {
++    return;
++  }
+   PictureInPictureWindowManager::GetInstance()->ExitPictureInPicture();
+ }

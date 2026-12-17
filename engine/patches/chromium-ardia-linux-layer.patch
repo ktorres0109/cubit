@@ -1,0 +1,156 @@
+--- a/chrome/BUILD.gn
++++ b/chrome/BUILD.gn
+@@ -139,6 +139,13 @@ if (!is_android && !is_mac) {
+     data = [ "$root_out_dir/resources.pak" ]
+     data_deps = []
+ 
++    if (is_linux) {
++      deps += [
++        "//chrome/browser/ardia",
++        "//ardia/linux",
++      ]
++    }
++
+     if (is_win || is_linux || is_chromeos) {
+       deps += [ "//components/webapps/isolated_web_apps:scheme" ]
+     }
+--- a/chrome/browser/chrome_browser_main.cc
++++ b/chrome/browser/chrome_browser_main.cc
+@@ -30,6 +30,10 @@
+ #include "base/values.h"
+ #include "build/branding_buildflags.h"
+ #include "build/build_config.h"
++
++#if BUILDFLAG(IS_LINUX)
++#include "ardia/linux/ac_linux_host.h"  // nogncheck
++#endif
+ #include "chrome/browser/active_use_util.h"
+ #include "chrome/browser/after_startup_task_utils.h"
+ #include "chrome/browser/browser_features.h"
+@@ -1735,6 +1739,9 @@ void ChromeBrowserMainParts::PostProfileInit(Profile* profile,
+ 
+ void ChromeBrowserMainParts::PreBrowserStart() {
+   TRACE_EVENT0("startup", "ChromeBrowserMainParts::PreBrowserStart");
++#if BUILDFLAG(IS_LINUX)
++  ardia::PrepareLinuxHost();
++#endif
+   for (auto& chrome_extra_part : chrome_extra_parts_) {
+     chrome_extra_part->PreBrowserStart();
+   }
+@@ -1762,6 +1769,9 @@ void ChromeBrowserMainParts::PreBrowserStart() {
+ 
+ void ChromeBrowserMainParts::PostBrowserStart() {
+   TRACE_EVENT0("startup", "ChromeBrowserMainParts::PostBrowserStart");
++#if BUILDFLAG(IS_LINUX)
++  ardia::StartLinuxHost();
++#endif
+   for (auto& chrome_extra_part : chrome_extra_parts_) {
+     chrome_extra_part->PostBrowserStart();
+   }
+@@ -2267,6 +2277,9 @@ void ChromeBrowserMainParts::PostMainMessageLoopRun() {
+ 
+   web_usb_detector_.reset();
+ 
++#if BUILDFLAG(IS_LINUX)
++  ardia::StopLinuxHost();
++#endif
+   for (auto& chrome_extra_part : chrome_extra_parts_) {
+     chrome_extra_part->PostMainMessageLoopRun();
+   }
+--- a/chrome/browser/lifetime/application_lifetime_desktop.cc
++++ b/chrome/browser/lifetime/application_lifetime_desktop.cc
+@@ -76,6 +76,11 @@
+ #include "chrome/browser/sessions/session_data_service_factory.h"
+ #endif  // BUILDFLAG(ENABLE_SESSION_SERVICE)
+ 
++#if BUILDFLAG(IS_LINUX)
++void (*g_ardia_linux_before_shutdown)() = nullptr;
++bool (*g_ardia_linux_defer_quit)() = nullptr;
++#endif
++
+ namespace chrome {
+ 
+ namespace {
+@@ -361,6 +366,11 @@ void ShutdownIfNoBrowsers() {
+   // them down here to ensure they have a chance to persist their data.
+   ProfileManager::ShutdownSessionServices();
+ #endif  // BUILDFLAG(ENABLE_SESSION_SERVICE)
++#if BUILDFLAG(IS_LINUX)
++  if (g_ardia_linux_before_shutdown) {
++    g_ardia_linux_before_shutdown();
++  }
++#endif
+   browser_shutdown::NotifyAppTerminating();
+ #if BUILDFLAG(IS_CHROMEOS)
+   StopSession();
+@@ -376,6 +386,12 @@ void CloseAllBrowsersAndQuit() {
+ }
+ 
+ void CloseAllBrowsers() {
++#if BUILDFLAG(IS_LINUX)
++  if (!browser_shutdown::ShouldIgnoreUnloadHandlers() &&
++      g_ardia_linux_defer_quit && g_ardia_linux_defer_quit()) {
++    return;
++  }
++#endif
+   // If there are no browsers and closing the last browser would quit the
+   // application, send the APP_TERMINATING action here. Otherwise, it will be
+   // sent by RemoveBrowser() when the last browser has closed.
+--- a/chrome/browser/lifetime/browser_close_manager.cc
++++ b/chrome/browser/lifetime/browser_close_manager.cc
+@@ -45,6 +45,10 @@
+ #include "chrome/browser/chrome_browser_application_mac.h"
+ #endif
+ 
++#if BUILDFLAG(IS_LINUX)
++extern void (*g_ardia_linux_before_shutdown)();
++#endif
++
+ namespace {
+ 
+ // Navigates a browser window for |profile|, creating one if necessary, to the
+@@ -416,6 +420,11 @@ void BrowserCloseManager::CloseBrowsers() {
+       return;
+     }
+   }
++#if BUILDFLAG(IS_LINUX)
++  if (g_ardia_linux_before_shutdown) {
++    g_ardia_linux_before_shutdown();
++  }
++#endif
+ #if BUILDFLAG(ENABLE_SESSION_SERVICE)
+   // Before we close the browsers shutdown all session services. That way an
+   // exit can restore all browsers open before exiting.
+--- a/chrome/app/chrome_main_delegate.cc
++++ b/chrome/app/chrome_main_delegate.cc
+@@ -41,6 +41,10 @@
+ #include "base/time/time.h"
+ #include "base/timer/timer.h"
+ #include "build/build_config.h"
++
++#if BUILDFLAG(IS_LINUX)
++#include "ardia/core/ac_content_hooks.h"  // nogncheck
++#endif
+ #include "chrome/common/buildflags.h"
+ #include "chrome/common/channel_info.h"
+ #include "chrome/common/chrome_constants.h"
+@@ -1210,8 +1214,19 @@ void ChromeMainDelegate::SetupTracing() {
+           std::move(tracing_factory), unwinder_type);
+ }
+ 
++#if BUILDFLAG(IS_LINUX)
++namespace {
++
++bool IsArdiaLinuxContentBlocker(const extensions::ExtensionId& extension_id) {
++  return extension_id == "blockjmkbacgjkknlgpkjjiijinjdanf";
++}
++
++}
++#endif
++
+ std::optional<int> ChromeMainDelegate::BasicStartupComplete() {
+ #if BUILDFLAG(IS_LINUX)
++  g_ardia_restricted_component_extension = &IsArdiaLinuxContentBlocker;
+   auto* ardia_command = base::CommandLine::ForCurrentProcess();
+   std::string ardia_features =
+       ardia_command->GetSwitchValueASCII(switches::kEnableFeatures);

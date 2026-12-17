@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html>
+<head>
+<script src="/polyfill.js"></script>
+<meta charset="utf-8">
+<title>Hide Shorts</title>
+<link href="cubit.css" rel="stylesheet">
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute"><defs>
+  <symbol id="i-shorts" viewBox="0 0 24 24"><rect x="5" y="3" width="14" height="18" rx="4"/><path d="M10.5 9.5v5l4-2.5z" fill="currentColor"/><path d="M3 21L21 3"/></symbol>
+  <symbol id="i-chev" viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></symbol>
+</defs></svg>
+
+<div class="head">
+  <span class="mark"><svg class="i" style="width:16px;height:16px"><use href="#i-shorts"/></svg></span>
+  <div class="t"><b>Hide Shorts</b><small>YouTube</small></div>
+  <span class="pill"><span id="ext-version"></span></span>
+</div>
+
+<div class="section">
+  <div class="label" id="settings_text">Options</div>
+  <div class="group">
+    <label class="row"><span id="hide_videos_text">Hide shorts videos</span><span class="sw"><input type="checkbox" id="hideYTShortsVideosInput"><i></i></span></label>
+    <label class="row"><span id="hide_tab_text">Hide shorts tab</span><span class="sw"><input type="checkbox" id="hideYTShortsTabInput"><i></i></span></label>
+    <label class="row"><span id="hide_notifications_text">Hide shorts in notifications</span><span class="sw"><input type="checkbox" id="hideYTShortsNotificationsInput"><i></i></span></label>
+  </div>
+</div>
+
+<div class="section">
+  <div class="label" id="settings_hiding_on_text">Hiding on</div>
+  <div class="group">
+    <label class="row"><span id="hide_videos_home_text">Home page</span><span class="sw"><input type="checkbox" id="hideYTShortsVideosOnHomePageInput"><i></i></span></label>
+    <label class="row"><span id="hide_videos_subscription_text">Subscription page</span><span class="sw"><input type="checkbox" id="hideYTShortsVideosOnSubscriptionPageInput"><i></i></span></label>
+    <label class="row"><span id="hide_videos_search_text">Search page</span><span class="sw"><input type="checkbox" id="hideYTShortsVideosOnSearchPageInput"><i></i></span></label>
+    <label class="row"><span id="hide_videos_channel_text">Channel page</span><span class="sw"><input type="checkbox" id="hideYTShortsVideosOnChannelPageInput"><i></i></span></label>
+  </div>
+</div>
+
+<details class="more">
+  <summary><svg class="i chev"><use href="#i-chev"/></svg><span id="more_dropdown_text">More</span></summary>
+  <div class="stack">
+    <div class="section">
+      <div class="label" id="settings_experimental_text">Experimental</div>
+      <div class="group">
+        <label class="row"><span><span id="hide_short_videos_text">Hide videos shorter than (s)</span><small id="hide_short_videos_tooltip_text"></small></span>
+          <span class="end"><input type="number" class="field" id="hidingShortVideosTimeSecondsInput" min="0" max="1000"><span class="sw"><input type="checkbox" id="hidingShortVideosTimeSecondsInputCheckbox"><i></i></span></span></label>
+        <label class="row"><span id="hide_live_videos_text">Hide Live videos</span><span class="sw"><input type="checkbox" id="hidingLiveVideosInputCheckbox"><i></i></span></label>
+        <label class="row"><span id="hide_upcoming_videos_text">Hide Upcoming videos</span><span class="sw"><input type="checkbox" id="hidingUpcomingVideosInputCheckbox"><i></i></span></label>
+        <label class="row"><span id="hide_posts_text">Hide posts</span><span class="sw"><input type="checkbox" id="hidingPostsCheckbox"><i></i></span></label>
+        <label class="row"><span id="hide_playables_text">Hide Playables shelf</span><span class="sw"><input type="checkbox" id="hideYTPlayablesInput"><i></i></span></label>
+        <label class="row"><span><span id="subscription_shelf_close_button_text">Shelf close button</span><small id="subscription_shelf_close_button_tooltip_text"></small></span><span class="sw"><input type="checkbox" id="subscriptionShelfCloseButtonInputCheckbox"><i></i></span></label>
+        <label class="row"><span id="shorts_in_original_video_player_text">Redirect original video player</span><span class="sw"><input type="checkbox" id="shortsInOriginalVideoPlayerInputCheckbox"><i></i></span></label>
+      </div>
+    </div>
+
+    <div class="section">
+      <div class="label" id="settings_performance_text">Performance</div>
+      <div class="group">
+        <label class="row"><span><span id="hide_shorts_timeout_text">Timeout for rechecking videos (ms)</span><small id="hide_shorts_timeout_tooltip_text"></small></span>
+          <span class="end"><input type="number" class="field" id="hidingShortsTimeoutTimeMsInput" min="0" max="10000"><span class="sw"><input type="checkbox" id="hidingShortsTimeoutTimeMsInputCheckbox"><i></i></span></span></label>
+      </div>
+    </div>
+
+    <div class="section">
+      <div class="label" id="custom_elements_to_hide_text">Hide custom elements</div>
+      <div class="group">
+        <label class="row"><span id="active_text">Active</span><span class="sw"><input type="checkbox" id="hidingCustomElementsCheckbox"><i></i></span></label>
+        <div class="block">
+          <span class="note"><span id="query_selector_textbox_text">Selector</span> · <span id="custom_elements_to_hide_tooltip_text"></span></span>
+          <textarea id="customElementsToHideInputText" rows="5" placeholder="ytd-guide-section-renderer:nth-child(3)"></textarea>
+        </div>
+      </div>
+    </div>
+  </div>
+</details>
+
+<button id="themeToggleBtn" hidden></button>
+<script src="permissions.js"></script>
+<script src="popup.js"></script>
+</body>
+</html>

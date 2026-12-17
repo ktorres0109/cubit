@@ -1,0 +1,39 @@
+{
+    "extensionName": {"message": "Ukryj shorty na Youtube™"},
+    "extensionDescription": {"message": "Ukrywa shorty na YouTube™ ze strony głównej, subskrypcji i wyników wyszukiwania."},
+    
+    "cfg_hide_videos": {"message": "Ukryj filmiki Shorts"},
+    "cfg_hide_tab": {"message": "Ukryj zakładkę Shorts"},
+    "cfg_hide_notifications": {"message": "Ukryj powiadomienia Shorts"},
+    "setting_text": {"message": "Opcje"},
+    "more_dropdown_text": {"message": "Więcej"},
+    "setting_experimental_text": {"message": "Eksperymentalne"},
+    "settings_hiding_on_text": {"message": "Ukrywanie na"},
+    "settings_performance_text": {"message": "Wydajność"},
+
+    "cfg_hide_videos_home": {"message": "Strona główna"},
+    "cfg_hide_videos_subscription": {"message": "Strona subskrypcji"},
+    "cfg_hide_videos_search": {"message": "Strona wyszukiwania"},
+    "cfg_hide_videos_channel": {"message": "Strona główna kanału"},
+
+    "cfg_hide_shorts_timeout": {"message": "Limit czasu przed ponownym szukaniem short'ów (ms)"},
+    "cfg_hide_shorts_timeout_tooltip": {"message": "Nie zezwalaj na szukanie short'ów częściej niż określony czas. Wysoki limit zmniejsza obciążenie strony, ale short'y mogą być ukrywanie z opóźnieniem."},
+
+    "cfg_subscription_shelf_close_button": {"message": "Przycisk zamknięcia sekcji"},
+    "cfg_subscription_shelf_close_button_tooltip": {"message": "Dodaje przycisk zamknięcia sekcji z shortami na stronie z subskrypcjami"},
+
+    "cfg_hide_short_videos": {"message": "Ukryj filmy krótsze niż (s)"},
+    "cfg_hide_short_videos_tooltip": {"message": "Ukrywa filmy, które są krótsze niż określony czas w sekundach."},
+
+    "cfg_hide_live_videos": {"message": "Ukryj transmisje na żywo"},
+    "cfg_hide_upcoming_videos": {"message": "Ukryj filmy typu 'Wkrótce'"},
+    "cfg_shorts_in_original_video_player": {"message": "Przekieruj do oryginalnego odtwarzacza wideo"},
+    "cfg_hide_posts": {"message": "Ukryj posty"},
+    "cfg_hide_playables": {"message": "Ukryj półkę Playables"},
+
+    "cfg_custom_elements_to_hide_tooltip_text": {"message": "Ukryj elementy pasujące do 'selektora'. Więcej informacji w Readme.md projektu"},
+    "cfg_custom_elements_to_hide_text": {"message": "Niestandardowe elementy do ukrycia"},
+    "cfg_active_text": {"message": "Aktywny"},
+    "cfg_query_selector_textbox_text": {"message": "Selektor"}
+
+}
