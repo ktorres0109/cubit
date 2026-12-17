@@ -51,6 +51,19 @@ small, no backups made by scripts, nothing personal goes in this repo.
 - [ ] New Tab weather uses a placeholder location; hand-made site styles are not included
 - [ ] Listen needs a local voice server that is not included
 
+## Recommended next (from a ChatGPT review on 2026-12-17, checked roughly against the code; ask before building)
+Security, most important first:
+- [ ] Update check or auto update for the DMG: today downloaders never get Chromium security fixes
+- [ ] Developer ID signing, hardened runtime, notarization (paid Apple account)
+- [ ] Phishing and malware protection in Chromium tabs (Safe Browsing lookups are off in this engine)
+- [ ] Warnings for risky downloads
+- [ ] Audit: sandbox and site isolation, page-to-app command paths, made apps' isolation
+- [ ] Permissions that expire when a site is unused
+- [ ] One security check page (engine version, extensions, permissions, protection settings)
+
+General, to verify before building (some may already exist from Ardia):
+- [ ] Print and PDF annotation, VoiceOver pass, custom shortcuts, sync, import from other browsers
+
 ## Open ideas (ask before building)
 - [ ] Playback speed control in the floating video
 - [ ] Skip Ad button in the floating video
