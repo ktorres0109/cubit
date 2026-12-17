@@ -12,7 +12,7 @@ small, no backups made by scripts, nothing personal goes in this repo.
 ## Now
 - [~] Right-click a pinned tab or Top App > Open in New Tab
 - [~] Command-click a Top App opens it in a new tab (replaces upstream's pop out)
-- [~] GitHub repo with no personal data (private until the owner makes it public)
+- [x] Public GitHub repo with no personal data (Docs Look stays in)
 - [~] DMG download for other people (Apple Silicon, not notarized)
 
 ## Check in the installed app
